@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선출 도우미 · 포켓카운터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf0f5;--panel:#fff;--soft:#f4f6fa;--ink:#1b2230;--mute:#5d6778;--line:#d6dbe4;--hot:#d93a3f;--ok:#1f8a5b;--warn:#b4541a;--me:#2f6fd0;
+--disp:"Black Han Sans","IBM Plex Sans KR",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--panel:#181d26;--soft:#1f2530;--ink:#e8ecf2;--mute:#9aa4b3;--line:#2b323d;--hot:#ff6b6f;--ok:#4cc38e;--warn:#f0934e;--me:#7fb0ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--panel:#181d26;--soft:#1f2530;--ink:#e8ecf2;--mute:#9aa4b3;--line:#2b323d;--hot:#ff6b6f;--ok:#4cc38e;--warn:#f0934e;--me:#7fb0ff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.page{max-width:1000px;margin:0 auto;padding:0 20px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;flex-wrap:wrap}
+.top b{font-family:var(--disp);font-weight:400;font-size:24px}
+.tabs{display:flex;gap:6px}
+.tabs a,.tbtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.em{display:grid;place-items:center;flex:none;overflow:hidden;color:#fff;font-family:var(--disp);border-radius:22%;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%)}
+.em img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.box{background:var(--panel);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(22,32,52,.09);margin-bottom:16px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{border:2px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.side.on{border-color:var(--c)}
+.side header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.side header button:first-child{border:0;background:none;padding:0;font-weight:700;font-size:15px;color:var(--c)}
+.side header small{color:var(--mute)}
+.side header .clr{margin-left:auto;border:0;background:none;color:var(--mute);font-size:12.5px;text-decoration:underline;padding:4px}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.slot{border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:74px;padding:4px 2px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;line-height:1.2;text-align:center;color:var(--mute);min-width:0}
+.slot.f{border-style:solid;color:var(--ink)}.slot.f:hover{border-color:var(--hot)}
+.find{display:flex;gap:8px;margin:14px 0 8px}
+.find input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:600}
+.hint{color:var(--mute);font-size:13px;margin:0}.hint b{color:var(--c)}
+.msg{color:var(--warn);font-size:13px;margin:4px 0 0}.msg:empty{display:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:4px 9px 4px 4px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.quick button:hover{border-color:var(--ink)}
+.go{width:100%;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:16px;color:#fff;background:#d93a3f;margin-top:14px}
+.go:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:15.5px;margin:22px 0 8px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.alts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.alts button{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:6px 10px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.alts button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;justify-items:center;text-align:center;gap:6px;font-size:13px;align-content:start}
+.pc.l{border:2px solid var(--hot)}.pc strong{font-size:15px}.pc em{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--soft);border:1px solid var(--line)}
+.pc.l em{background:#d93a3f;color:#fff;border-color:transparent}.pc p{margin:0;color:var(--mute)}
+.foe{display:flex;gap:8px;flex-wrap:wrap}
+.foe span.f{display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:600;width:74px;text-align:center;line-height:1.25}.foe small{color:var(--mute);font-weight:500}.foe .hi small{color:var(--hot);font-weight:700}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:start}.row p{margin:0}.row p+p{color:var(--mute);font-size:13.5px}
+.row p.nt{color:var(--ink);font-size:13.5px;margin-top:5px}.nt b{margin-right:3px}.key{margin:10px 0 0;padding:0;list-style:none}.key li{margin:8px 0 0}.key p{margin:0}
+.row b.t{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:999px;padding:0 9px;margin-right:6px}
+.g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--hot)}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+.plan{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0}
+.wrap{overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:430px;font-size:12.5px;text-align:center}th{font-weight:600;font-size:11.5px;line-height:1.2}th .em{margin:0 auto 3px}
+td{border-radius:7px;padding:0;font-weight:700}td button{width:100%;min-height:40px;border:0;background:none;font-weight:700;border-radius:7px}td button[data-on]{box-shadow:0 0 0 2px var(--ink)}#pair .nt{margin:6px 0 0;font-size:14px}
+td.gg{background:color-mix(in srgb,var(--ok) 34%,var(--panel))}td.gw{background:color-mix(in srgb,var(--ok) 14%,var(--panel))}td.ev{background:var(--soft);color:var(--mute)}td.bw{background:color-mix(in srgb,var(--hot) 14%,var(--panel))}td.bb{background:color-mix(in srgb,var(--hot) 34%,var(--panel))}
+tr.in th:first-child{color:var(--hot)}
+.page{padding-bottom:90px!important}.foot{color:var(--mute);font-size:12.5px}.foot a{color:inherit}
+@media (max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}.page{padding:0 12px 30px}.box{padding:14px}.pc{padding:10px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><b>포켓카운터</b><nav class="tabs" aria-label="기능"><a href="index.html">카운터 찾기</a><a href="party.html" aria-current="page">선출 도우미</a></nav><button class="tbtn" id="theme" type="button">화면 밝기</button></header>
+<main>
+<section class="box">
+  <h2>양쪽 파티 6마리를 넣으면 선출과 플레이를 추천합니다</h2>
+  <p class="sub">내 파티는 이 브라우저에 저장되니 한 번만 넣으면 됩니다. 넣은 포켓몬을 누르면 빠집니다.</p>
+  <div class="sides"><div class="side" id="s-me" style="--c:var(--me)"></div><div class="side" id="s-foe" style="--c:var(--hot)"></div></div>
+  <form class="find" id="form" autocomplete="off"><input id="q" type="search" aria-label="포켓몬 이름" placeholder="이름이나 초성 (예: 갑주, ㄱㅈㅁㅅ)"></form>
+  <p class="hint" id="hint" role="status"></p><p class="msg" id="msg" role="alert"></p>
+  <div class="quick" id="quick"></div>
+  <button class="go" id="go" type="button" disabled>선출 추천 받기</button>
+  <p style="text-align:center;margin:10px 0 0"><button class="tbtn" id="demo" type="button">예시 파티로 해 보기</button></p>
+</section>
+<section class="box" id="out" hidden aria-live="polite"></section>
+</main>
+<footer class="foot"><ul>
+<li>추천 선출은 AI가 아니라 계산 결과입니다. 오른쪽 아래 로토무(AI)는 이 결과와 자료를 보고 답합니다. 288마리끼리의 1대1 모의전을 미리 계산해 두고, 가능한 선출 조합을 모두 비교합니다.</li>
+<li>각 포켓몬은 가장 많이 쓰는 능력 포인트·성격·도구·기술로 가정합니다. 내 포켓몬의 실제 육성과 다르면 결과도 달라집니다.</li>
+<li>주의·활용은 채용률과 피해 계산으로 만든 문장입니다. 괄호 안 숫자는 그 기술이나 도구를 쓰는 비율이라, 내 포켓몬에 그 기술이 있을 때만 해당됩니다.</li>
+<li>피해량은 평균값이고 급소, 빗나감, 랭크업은 넣지 않았습니다. 승률이 아니라 참고용입니다. 싱글(6마리 중 3마리) 기준입니다.</li>
+<li>채용률·기록: <a href="https://champs.pokedb.tokyo/pokemon/list?season=9&rule=0">배틀 데이터베이스 챔피언스</a> 시즌 M-9 싱글(2026-12-23). 이미지: <a href="https://github.com/PokeAPI/sprites">PokeAPI</a>. 비공식 팬 사이트입니다.</li>
+</ul></footer>
+</div>
+<script src="tech.js"></script>
+<script>
+const TC={"노말":"#8a8f7a","불꽃":"#e8641f","물":"#2f7fd8","전기":"#f8cf2e","풀":"#3f9c4a","얼음":"#2fa5b8","격투":"#bf4530","독":"#9645b8","땅":"#b07d2b","비행":"#6f8fe0","에스퍼":"#e0427c","벌레":"#7f9a15","바위":"#9b8a4a","고스트":"#5d4b94","드래곤":"#4a55d9","악":"#574a5e","강철":"#5b8593","페어리":"#d563a8"};
+const $=i=>document.getElementById(i),KEY="hunae-my-party";
+let D=[],R={},X={},ST={},B=null,N=0,on="me",P={me:[],foe:[]},res=null,sel=0;
+const em=(d,s)=>{const a=TC[d.t[0]],b=d.t[1]?TC[d.t[1]]:a;return `<span class="em" aria-hidden="true" style="--a:${a};--b:${b};width:${s}px;height:${s}px"><img src="img/${d.id}.webp" alt="" width="${s}" height="${s}" onerror="this.outerHTML='<b>${d.mono}</b>'"></span>`};
+const josa=(w,a,b)=>{const m=w.replace(/\([^)]*\)$/,"").replace(/[^0-9A-Za-z가-힣]+$/,""),c=m.charCodeAt(m.length-1);return c>=0xAC00&&c<=0xD7A3?((c-0xAC00)%28?a:b):/[0136-8LMNR]$/i.test(m)?a:b};
+const ro=w=>{const m=w.replace(/\([^)]*\)$/,""),c=m.charCodeAt(m.length-1);return c>=0xAC00&&c<=0xD7A3&&![0,8].includes((c-0xAC00)%28)?"으로":"로"};
+const nm=r=>R[r].k,J=(r,a,b)=>nm(r)+josa(nm(r),a,b),wj=(w,a,b)=>w+josa(w,a,b);
+// 미리 계산한 표 읽기 (match.py)
+const at=(p,i,j)=>B[p*N*N+(i-1)*N+j-1],sg=v=>v>127?v-256:v;
+const duel=(i,j)=>sg(at(0,i,j))/100,swap=(i,j)=>sg(at(1,i,j))/100,dmg=(i,j)=>at(2,i,j);
+const mv=(i,j)=>{const m=at(3,i,j);return m===255?null:X[i].mv[m][0]};
+const val=(i,j)=>.65*duel(i,j)+.35*swap(i,j);
+/* ---------- 선출 계산 ---------- */
+const trios=a=>{const o=[];for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)for(let k=j+1;k<a.length;k++)o.push([a[i],a[j],a[k]]);return o};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const megas=T=>Math.max(0,T.filter(r=>ST[r].g).length-1);
+function worth(T,U){ // 내 조합 T가 상대 조합 U에 얼마나 유리한가. 양쪽이 서로에게 가장 좋은 답을 낸다고 본다
+  return .5*(mean(U.map(e=>Math.max(...T.map(t=>val(t,e)))))-mean(T.map(t=>Math.max(...U.map(e=>val(e,t))))))-.12*megas(T)+.12*megas(U);
+}
+function solve(V){ // 서로 최선으로 대응하기를 반복해 상대가 고를 만한 조합의 비율을 구한다
+  const n=V.length,m=V[0].length,a=Array(n).fill(0),b=Array(m).fill(0),sa=Array(n).fill(0),sb=Array(m).fill(0);let i=0,j=0;
+  for(let t=0;t<600;t++){a[i]++;b[j]++;for(let x=0;x<n;x++)sa[x]+=V[x][j];for(let y=0;y<m;y++)sb[y]+=V[i][y];i=sa.indexOf(Math.max(...sa));j=sb.indexOf(Math.min(...sb))}
+  return b.map(x=>x/600);
+}
+function analyse(me,foe){
+  const A=trios(me),U=trios(foe),V=A.map(T=>U.map(u=>worth(T,u)));
+  const q=solve(V),z=U.map((u,j)=>Math.exp(-5*mean(V.map(v=>v[j])))),zs=z.reduce((x,y)=>x+y,0),w=U.map((u,j)=>.5*q[j]+.5*z[j]/zs);
+  const prob={};foe.forEach(e=>prob[e]=U.reduce((s,u,j)=>s+(u.includes(e)?w[j]:0),0));
+  const rank=A.map((T,i)=>({T,s:.8*V[i].reduce((s,v,j)=>s+v*w[j],0)+.2*Math.min(...V[i])})).sort((x,y)=>y.s-x.s).slice(0,3);
+  const lw={};foe.forEach(e=>{const s=ST[e];lw[e]=prob[e]*(1+(s.haz.length?.6:0)+(s.wall.length?.5:0)+(s.fi.length?.2:0)+(s.pv.length?.2:0)-(s.set.length?.2:0))});
+  const ls=Object.values(lw).reduce((x,y)=>x+y,0);foe.forEach(e=>lw[e]/=ls);
+  for(const o of rank){
+    const L=o.T.map(t=>({t,s:foe.reduce((s,e)=>s+lw[e]*duel(t,e),0)+(ST[t].haz.length?.08:0)+(ST[t].pv.length?.08:0)})).sort((x,y)=>y.s-x.s);
+    o.lead=L[0].t;o.back=o.T.filter(t=>t!==o.lead);
+  }
+  return {me,foe,prob,lw,rank,order:[...foe].sort((a,b)=>prob[b]-prob[a]),leads:[...foe].sort((a,b)=>lw[b]-lw[a]).slice(0,3)};
+}
+/* ---------- 설명 문장 ---------- */
+const nt=L=>L.map(x=>`<p class="nt"><b class="${x.k==="warn"?"y":"g"}">${x.k==="warn"?"주의":"활용"}</b> ${x.t}</p>`).join("");
+const hit=(i,j)=>{const m=mv(i,j),d=dmg(i,j);if(!m||!d)return "뚜렷한 공격 기술 없음";return `${m} ${d>=100?"한 번이면 쓰러뜨릴 화력":`약 ${d}%`}`};
+const best=(L,f)=>[...L].sort((a,b)=>f(b)-f(a))[0];
+function free(t,e){ // 여유가 있을 때 할 일
+  const s=ST[t],x=s.haz[0]||s.set[0];return x&&dmg(e,t)<45?x[0]:null;
+}
+function opening(o,e){
+  const L=o.lead,s=duel(L,e),mate=best(o.back,t=>swap(t,e)),b=swap(mate,e),n=[];
+  if(s>=.2){
+    n.push(["g","공격",`${hit(L,e)}. ${J(L,"이","가")} 유리한 대면입니다.`]);
+    const f=free(L,e),alt=best(res.order.filter(x=>x!==e).slice(0,4),x=>swap(x,L));
+    if(f)n.push(`상대 피해가 약 ${dmg(e,L)}%로 작으니 ${wj(f,"을","를")} 먼저 써도 됩니다.`);
+    else if(swap(alt,L)>.15)n.push(`상대가 ${nm(alt)}${ro(nm(alt))} 교체할 수 있습니다. 그때는 ${answer(o,alt,true)}`);
+  }else if(b>=.1&&b>s+.15){
+    const pv=ST[L].pv[0];
+    n.push(["y","교체",`${nm(mate)}${ro(nm(mate))} 바꿔 받아냅니다. ${hit(e,mate)==="뚜렷한 공격 기술 없음"?"상대에게 뚜렷한 공격 기술이 없습니다.":`상대 최고 기술은 ${hit(e,mate)}입니다.`}`]);
+    n.push(`들어간 뒤 ${hit(mate,e)}${dmg(mate,e)>=100?"입니다":""}.${pv&&dmg(e,L)<70?` ${wj(pv[0],"을","를")} 쓰면서 바꾸면 더 안전합니다.`:""}`);
+  }else if(s>-.2){
+    n.push(["y","반반",`${hit(L,e)}${dmg(L,e)>=100?"이지만":","} 상대도 ${hit(e,L)}입니다. 먼저 움직이는 쪽은 ${ST[L].v===ST[e].v?"운에 달렸습니다":nm(ST[L].v>ST[e].v?L:e)+(ST[L].v===ST[e].v?"":"입니다")}.`]);
+  }else{
+    const r=best(o.back,t=>duel(t,e));
+    n.push(["r","불리",`안전하게 받을 동료가 없습니다. ${hit(L,e)==="뚜렷한 공격 기술 없음"?"":`${hit(L,e)}${dmg(L,e)>=100?"이니 먼저 움직일 수 있을 때만 노리고,":"라도 깎아 두고,"} `}쓰러진 뒤 ${nm(r)}${ro(nm(r))} 되갚습니다${duel(r,e)<.1?"(그래도 쉽지 않습니다)":""}.`]);
+  }
+  return n;
+}
+function answer(o,e,short){
+  const s=best(o.T,t=>swap(t,e)),d=best(o.T,t=>duel(t,e));
+  if(swap(s,e)>=.2)return short?`${nm(s)}로 받으면 됩니다.`.replace(/^(.+?)로 받/,(_,n)=>n+ro(n)+" 받"):["g","교체로 받기",s];
+  if(duel(d,e)>=.2)return short?`${J(d,"이","가")} 대면에서 유리합니다.`:["y","대면으로",d];
+  return short?"마땅한 답이 없으니 무리하지 마세요.":["r","위험",d];
+}
+function draw(){
+  const o=res.rank[sel],like=res.order.slice(0,3),z=o.s>.12?["g","유리한 편"]:o.s<-.12?["r","불리한 편"]:["y","비슷한 승부"];
+  const beats=t=>res.order.filter(e=>duel(t,e)>=.2);
+  const card=(t,l)=>{const b=beats(t);return `<div class="pc ${l?"l":""}">${em(R[t],72)}<em>${l?"선봉":"뒤"}</em><strong>${nm(t)}</strong><p>${b.length?`${b.slice(0,3).map(nm).join(", ")}${b.length>3?` 외 ${b.length-3}마리`:""}에게 유리`:"뚜렷하게 유리한 상대는 없지만 조합에 필요"}</p></div>`};
+  const lv=p=>p>=.62?"높음":p>=.4?"보통":"낮음";
+  // 승리 플랜: 막는 상대가 가장 적은 포켓몬을 마지막에 남긴다
+  const ace=best(o.back,t=>mean(res.order.map(e=>duel(t,e)*res.prob[e]))+(ST[t].set.length?.08:0)),bl=res.order.filter(e=>duel(ace,e)<0&&res.prob[e]>=.3);
+  const set=ST[ace].set[0];
+  const kill=bl.slice(0,3).map(e=>{const t=best(o.T.filter(t=>t!==ace),t=>Math.max(duel(t,e),swap(t,e)));return Math.max(duel(t,e),swap(t,e))>.1?`${J(e,"은","는")} ${nm(t)}${ro(nm(t))} 처리`:`${J(e,"은","는")} 깔끔한 답이 없으니 미리 깎아 두기`});
+  const win=`마지막에 남길 포켓몬은 <b>${nm(ace)}</b>입니다. ${bl.length?`${wj(bl.slice(0,3).map(nm).join(", "),"이","가")} 앞을 막으니 먼저 치웁니다: ${kill.join(" / ")}. 그다음 ${J(ace,"을","를")} 꺼내`:`나올 만한 상대 중 확실히 막는 포켓몬이 없으니 일찍 꺼내도 됩니다. 기회가 오면`} ${set?`${wj(set[0],"으로","로").replace(/(.*)(으로|로)$/,(_,a)=>a+ro(a))} 능력을 올리고 `:""}마무리하세요.`;
+  // 꼭 기억할 기술 상성: 나올 만한 상대마다 가장 중요한 것 하나씩
+  const key=res.order.filter(e=>res.prob[e]>=.3).flatMap(j=>{const w=answer(o,j)[2],L=o.T.flatMap(i=>Tech.notes(i,j,1).map(n=>({...n,i,j,q:(n.p+(i===w?12:0)-(duel(i,j)<-.3?15:0))*(.6+.4*res.prob[j])})));L.sort((a,b)=>b.q-a.q);return L[0]&&L[0].p>=60?[L[0]]:[]}).sort((a,b)=>b.q-a.q).slice(0,3);
+  // 조심할 점
+  const care=[];
+  const hole=res.order.filter(e=>o.T.every(t=>duel(t,e)<.1&&swap(t,e)<.1));
+  if(hole.length)care.push(`${wj(hole.map(nm).join(", "),"은","는")} 이 선출로 이기기 어렵습니다. ${sel?"":"다른 추천 조합도 함께 보세요."}`);
+  if(megas(o.T))care.push(`메가진화는 한 배틀에 한 번입니다. ${o.T.filter(t=>ST[t].g).map(nm).join(", ")} 중 누구를 메가진화시킬지 미리 정하세요.`);
+  for(const e of res.order.slice(0,5)){const s=ST[e],x=[];
+    if(s.i==="풍선")x.push(`풍선(${s.ip}%)을 들면 처음에는 땅 기술이 맞지 않습니다`);
+    if(s.i==="기합의띠")x.push(`기합의띠(${s.ip}%)로 한 번 버틸 수 있습니다`);
+    if(s.i!=="구애스카프"&&X[e].sc>=15)x.push(`구애스카프(${X[e].sc}%)면 스피드 순서가 뒤집힙니다`);
+    if(s.i==="구애스카프")x.push(`구애스카프(${s.ip}%)로 먼저 움직일 때가 많습니다`);
+    if(s.fi.length)x.push(`나온 첫 턴에 ${s.fi[0][0]}(${s.fi[0][1]}%)를 먼저 씁니다`.replace(/\)를/,")"+josa(s.fi[0][0],"을","를")));
+    else if(s.pr.length)x.push(`선공기 ${s.pr[0][0]}(${s.pr[0][1]}%)에 마무리당할 수 있습니다`);
+    if(s.set.length)x.push(`${s.set[0][0]}(${s.set[0][1]}%)을 쓸 틈을 주지 마세요`.replace(/\)을/,")"+josa(s.set[0][0],"을","를")));
+    if(s.st.length)x.push(`${s.st[0][0]}(${s.st[0][1]}%)에 주의하세요`);
+    if(s.haz.length)x.push(`${s.haz[0][0]}(${s.haz[0][1]}%)을 깔면 교체할 때마다 손해입니다`.replace(/\)을/,")"+josa(s.haz[0][0],"을","를")));
+    if(s.trick.length)x.push(`트릭룸(${s.trick[0][1]}%)이면 느린 쪽이 먼저 움직입니다`);
+    if(x.length)care.push(`<b>${nm(e)}</b>: ${x.slice(0,2).join(". ")}${/요$/.test(x.slice(0,2).at(-1))?"":""}.`);
+  }
+  const cls=v=>v>=.5?"gg":v>=.15?"gw":v>-.15?"ev":v>-.5?"bw":"bb",txt=v=>v>=.5?"◎":v>=.15?"○":v>-.15?"△":v>-.5?"▽":"✕";
+  $("out").innerHTML=`<h2>추천 선출 <span class="${z[0]}" style="font-size:14px">${z[1]}</span></h2><p class="sub">나올 수 있는 대결 ${trios(res.me).length*trios(res.foe).length}가지를 비교해 고른 순서입니다.</p>
+  <div class="alts">${res.rank.map((x,i)=>`<button type="button" data-alt="${i}" aria-pressed="${i===sel}" aria-label="${i+1}순위 ${x.T.map(nm).join(", ")}">${i+1}순위 ${[x.lead,...x.back].map(t=>em(R[t],30)).join("")}</button>`).join("")}</div>
+  <div class="pick">${card(o.lead,1)}${o.back.map(t=>card(t)).join("")}</div>
+  <h3>상대가 낼 가능성</h3><div class="foe">${res.order.map(e=>`<span class="f ${res.prob[e]>=.62?"hi":""}">${em(R[e],48)}${nm(e)}<small>${lv(res.prob[e])}</small></span>`).join("")}</div>
+  <h3>첫 턴 플레이 (선봉 ${nm(o.lead)})</h3>${res.leads.map(e=>{const [h,...m]=opening(o,e);return `<div class="row">${em(R[e],44)}<div><p><b>상대 선봉이 ${nm(e)}</b></p><p style="color:inherit"><b class="t ${h[0]}">${h[1]}</b>${h[2]}</p>${m.map(x=>`<p>${x}</p>`).join("")}</div></div>`}).join("")}
+  <h3>승리 플랜</h3><div class="plan"><p style="margin:0">${win}</p>${key.length?`<ul class="key">${key.map(x=>`<li><b>${nm(x.i)} ↔ ${nm(x.j)}</b>${nt([x])}</li>`).join("")}</ul>`:""}</div>
+  <h3>상대별 대처</h3>${res.order.map(e=>{const [c,l,t]=answer(o,e);return `<div class="row">${em(R[e],44)}<div><p><b class="t ${c}">${l}</b><b>${nm(e)}</b> ← ${nm(t)}</p><p>내 공격: ${hit(t,e)} · 받는 피해: ${hit(e,t)} · <a href="index.html#p${e}" style="color:inherit">카운터 자세히</a></p>${nt(Tech.notes(t,e,3).filter(n=>!key.some(x=>x.i===t&&x.j===e&&x.t===n.t)))}</div></div>`}).join("")}
+  <h3>조심할 점</h3><ul>${care.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h3>한눈에 보는 상성표</h3><p class="sub">내 포켓몬(세로)이 상대(가로)와 1대1로 싸울 때. ◎ 아주 유리 ○ 유리 △ 비슷 ▽ 불리 ✕ 아주 불리</p>
+  <div class="wrap"><table><thead><tr><th></th>${res.foe.map(e=>`<th scope="col">${em(R[e],34)}${nm(e)}</th>`).join("")}</tr></thead><tbody>${res.me.map(t=>`<tr class="${o.T.includes(t)?"in":""}"><th scope="row">${em(R[t],34)}${nm(t)}</th>${res.foe.map(e=>{const v=duel(t,e);return `<td class="${cls(v)}"><button type="button" data-pair="${t}-${e}" aria-label="${nm(t)} 대 ${nm(e)} 자세히">${txt(v)}</button></td>`}).join("")}</tr>`).join("")}</tbody></table></div><div id="pair" class="plan" style="margin-top:10px" aria-live="polite"><p style="margin:0;color:var(--mute)">칸을 누르면 그 대면에서 조심할 점과 활용할 점이 나옵니다.</p></div>`;
+  $("out").hidden=false;
+}
+/* ---------- 입력 ---------- */
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join("");
+const flat=s=>s.replace(/[\s()]/g,"");
+function find(q){
+  q=flat(q);if(!q)return [];
+  const c=/^[ㄱ-ㅎ]+$/.test(q),sub=(n)=>{let i=0;for(const ch of n)if(ch===q[i])i++;return i===q.length};
+  return D.map(d=>{const n=flat(d.k),t=c?cho(n):n;return [t===q?0:t.startsWith(q)?1:t.includes(q)?2:!c&&sub(n)?3:9,d]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
+}
+const dex=d=>d.id.slice(0,4);
+function add(d){
+  const L=P[on];$("msg").textContent="";
+  if(L.length>=6){$("msg").textContent=`${on==="me"?"내":"상대"} 파티가 이미 6마리입니다.`;return}
+  if(L.some(r=>dex(R[r])===dex(d))){$("msg").textContent=`${wj(d.k,"은","는")} 이미 들어 있습니다. 같은 종류는 한 마리만 넣을 수 있어요.`;return}
+  L.push(d.r);changed();if(L.length===6&&on==="me"&&P.foe.length<6)on="foe";
+}
+function changed(){res=null;$("out").hidden=true;try{localStorage.setItem(KEY,JSON.stringify(P.me.map(r=>R[r].id)))}catch(e){}}
+function drawIn(){
+  for(const [k,t] of [["me","내 파티"],["foe","상대 파티"]]){
+    $("s-"+k).className="side"+(on===k?" on":"");
+    $("s-"+k).innerHTML=`<header><button type="button" data-side="${k}" aria-pressed="${on===k}">${t}</button><small>${P[k].length}/6</small>${P[k].length?`<button type="button" class="clr" data-clr="${k}">비우기</button>`:""}</header><div class="slots">${[0,1,2,3,4,5].map(i=>{const r=P[k][i];return r?`<button type="button" class="slot f" data-del="${k}-${i}" aria-label="${nm(r)} 빼기">${em(R[r],42)}${nm(r)}</button>`:`<button type="button" class="slot" data-side="${k}" aria-label="${t}에 추가">+</button>`}).join("")}</div>`;
+  }
+  const q=$("q").value,l=q.trim()?find(q).slice(0,10):D.filter(d=>!P[on].some(r=>dex(R[r])===dex(d))).slice(0,18);
+  $("hint").style.setProperty("--c",on==="me"?"var(--me)":"var(--hot)");
+  $("hint").innerHTML=`지금 <b>${on==="me"?"내 파티":"상대 파티"}</b>에 넣는 중입니다. ${q.trim()?(l.length?"엔터를 누르면 맨 앞 포켓몬이 들어갑니다.":"맞는 포켓몬이 없어요."):"사용률이 높은 포켓몬은 아래에서 바로 고르세요."}`;
+  $("quick").innerHTML=l.map(d=>`<button type="button" data-add="${d.r}">${em(d,28)}${d.k}</button>`).join("");
+  const ok=P.me.length>=3&&P.foe.length>=3;$("go").disabled=!ok;
+  $("go").textContent=ok?"선출 추천 받기":"양쪽에 3마리 이상 넣어 주세요";
+}
+function run(){res=analyse(P.me,P.foe);sel=0;draw();$("out").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{
+  const g=s=>e.target.closest(s);let t;
+  if(t=g("[data-add]")){add(R[+t.dataset.add]);$("q").value="";drawIn();if(matchMedia("(hover:hover)").matches)$("q").focus()}
+  else if(t=g("[data-del]")){const [k,i]=t.dataset.del.split("-");P[k].splice(+i,1);on=k;changed();drawIn()}
+  else if(t=g("[data-clr]")){P[t.dataset.clr]=[];on=t.dataset.clr;changed();drawIn()}
+  else if(t=g("[data-side]")){on=t.dataset.side;drawIn();$("q").focus()}
+  else if(t=g("[data-alt]")){sel=+t.dataset.alt;draw();document.querySelector(`[data-alt="${sel}"]`).focus({preventScroll:true})}
+  else if(t=g("[data-pair]")){const [i,j]=t.dataset.pair.split("-").map(Number),L=Tech.notes(i,j,5);document.querySelectorAll("[data-pair]").forEach(b=>b.toggleAttribute("data-on",b===t));
+    $("pair").innerHTML=`<p style="margin:0"><b>${nm(i)} ↔ ${nm(j)}</b></p><p style="margin:2px 0 6px;color:var(--mute);font-size:13px">내 공격: ${hit(i,j)} · 받는 피해: ${hit(j,i)}</p>${L.length?nt(L):"특별히 조심할 기술 상성은 없습니다."}`;$("pair").scrollIntoView({block:"nearest",behavior:"smooth"})}
+  else if(g("#go"))run();
+  else if(g("#demo")){const f=s=>s.split(" ").map(k=>D.find(d=>d.k===k).r);const keep=P.me.length>=3;if(!keep)P.me=f("한카리아스 누리레느 핫삼 히트로토무 따라큐 라티아스");P.foe=f("마스카나 갑주무사 히드런 보만다 하마돈 브리두라스");$("msg").textContent=keep?"내 파티는 그대로 두고 상대 파티만 예시로 채웠습니다.":"";res=null;if(!keep)$("out").hidden=true;drawIn();run()}
+  else if(g("#theme")){const h=document.documentElement,c=h.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");h.dataset.theme=c==="dark"?"light":"dark"}
+});
+$("q").addEventListener("input",()=>{$("msg").textContent="";drawIn()});
+$("form").addEventListener("submit",e=>{e.preventDefault();
+  const q=$("q").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean),miss=[];if(!q.length)return;
+  for(const x of q){const l=find(x);l.length?add(l[0]):miss.push(x)}
+  if(miss.length)$("msg").textContent=`찾지 못했어요: ${miss.join(", ")}`;
+  $("q").value="";drawIn()});
+const J_=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([J_("data.json"),J_("extra.json"),J_("setup.json"),fetch("match.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),Tech.load()]).then(([d,x,s,b])=>{
+  D=d;N=d.length;R=Object.fromEntries(d.map(y=>[y.r,y]));X=x.mons;ST=s;B=new Uint8Array(b);
+  try{P.me=(JSON.parse(localStorage.getItem(KEY))||[]).map(i=>D.find(d=>d.id===i)?.r).filter(Boolean).slice(0,6)}catch(e){}
+  if(P.me.length===6)on="foe";drawIn();
+}).catch(()=>{$("hint").textContent="데이터를 불러오지 못했어요. 페이지를 새로 고쳐 주세요."});
+</script>
+<script src="chat.js"></script>
+</body>
+</html>

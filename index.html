@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포켓카운터</title>
+<meta name="claude:search" content="포켓몬 챔피언스 싱글 배틀 사용률 집계에 있는 288마리의 카운터를 찾아보는 팬메이드 사이트. 상대 포켓몬을 검색하면 하드 카운터, 일반 카운터, 대면 카운터가 아이콘 타일로 나오고, 타일을 누르면 왜 카운터인지 상대의 움직임, 받아내는 이유, 반격 수단, 주의점으로 설명해 준다. 롤 카운터 검색 사이트와 비슷한 밝은 카드형 화면이며 상성표, 카운터 사전, 카운터 추천 도구로도 불린다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 왼쪽은 검색 카드와 카운터 타일 묶음, 오른쪽은 고른 타일의 설명 패널. 좁은 화면에서는 패널이 누른 묶음 바로 아래로 내려온다 */
+:root{--bg:#edf0f5;--panel:#fff;--soft:#f4f6fa;--ink:#1b2230;--mute:#5d6778;--line:#d6dbe4;--hot:#e5484d;--ok:#1f8a5b;--warn:#b4541a;
+--disp:"Black Han Sans","IBM Plex Sans KR",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--panel:#181d26;--soft:#1f2530;--ink:#e8ecf2;--mute:#9aa4b3;--line:#2b323d;--hot:#ff6b6f;--ok:#4cc38e;--warn:#f0934e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--panel:#181d26;--soft:#1f2530;--ink:#e8ecf2;--mute:#9aa4b3;--line:#2b323d;--hot:#ff6b6f;--ok:#4cc38e;--warn:#f0934e;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.em{display:grid;place-items:center;position:relative;flex:none;overflow:hidden;line-height:1;color:#fff;font-family:var(--disp);background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);text-shadow:0 1px 0 rgba(0,0,0,.4),0 0 8px rgba(0,0,0,.25)}
+.em b{font-weight:400;font-size:calc(var(--s)*.37);letter-spacing:-.02em}.em img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.em small{position:absolute;left:0;right:0;bottom:0;font-family:var(--body);font-size:9px;font-weight:700;text-align:center;padding:1px 0;background:rgba(0,0,0,.5);text-shadow:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:var(--disp);font-weight:400;font-size:24px}
+.brand span{color:var(--mute);font-size:13px}
+.top{flex-wrap:wrap}.tabs{display:flex;gap:6px}.tabs a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}.tabs a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;white-space:nowrap;flex:none}
+.page{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:24px;align-items:start}
+#aside{align-self:stretch;padding-top:14px}
+@media (max-width:1039px){.page{grid-template-columns:minmax(0,1fr)}#aside{display:none}}
+</style>
+
+<div class="page">
+<main>
+<header class="top">
+  <div class="brand"><b>포켓카운터</b></div>
+  <nav class="tabs" aria-label="기능"><a href="index.html" aria-current="page">카운터 찾기</a><a href="party.html">선출 도우미</a></nav>
+  <button class="tbtn" id="themeBtn" type="button">화면 밝기</button>
+</header>
+
+<style>
+.scard{display:flex;gap:18px;background:var(--panel);border-radius:18px;padding:20px;box-shadow:0 8px 26px rgba(22,32,52,.09)}
+#face .em{border-radius:18px;box-shadow:0 0 0 3px var(--ink),0 8px 18px rgba(0,0,0,.22)}
+.sr{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
+.sr label{color:var(--mute);font-size:13.5px}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;min-width:0;width:100%;border:1.5px solid color-mix(in srgb,var(--hot) 45%,var(--panel));background:color-mix(in srgb,var(--hot) 6%,var(--panel));border-radius:10px;padding:9px 14px;font-size:16px;font-weight:600}
+.srch button{border:0;border-radius:10px;padding:0 18px;font-weight:700;color:#fff;background:linear-gradient(180deg,#f0555a,#d93a3f);box-shadow:0 3px 8px rgba(217,58,63,.35);white-space:nowrap}
+.msg{color:var(--warn);font-size:13px;margin:0}.msg:empty{display:none}
+.sug{display:flex;flex-wrap:wrap;gap:6px}.sug:empty{display:none}
+.mon{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:5px 9px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.mon small{color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.mon:hover{border-color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.meta strong{font-size:15px}
+.tp{border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
+.lbtn{margin-left:auto;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600}
+.mvs{display:flex;flex-wrap:wrap;gap:5px}
+.mv{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:2px 7px;background:var(--soft)}
+.mv em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+#list{margin-top:12px;background:var(--panel);border-radius:14px;padding:14px;border:1px solid var(--line)}
+#list[hidden]{display:none}
+.types{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tchip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 9px 2px 7px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px}
+.tchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:520px){.scard{padding:14px;gap:12px}#face .em{width:72px!important;height:72px!important;--s:72px!important}}
+</style>
+<section class="scard" aria-label="상대 포켓몬 고르기">
+  <div id="face"></div>
+  <div class="sr">
+    <label for="q">카운터 정보를 알고 싶은 포켓몬을 입력하세요</label>
+    <form class="srch" id="srch" autocomplete="off">
+      <input id="q" type="search" placeholder="예: 아머까오">
+      <button type="submit">조회하기</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="sug" id="sug"></div>
+    <div class="meta" id="meta"></div>
+    <div class="mvs" id="amv"></div>
+  </div>
+</section>
+<div id="list" hidden>
+  <div class="types" id="types"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<style>
+.mbtn{align-self:center;border:1px dashed var(--mute);background:none;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;color:var(--mute)}.mbtn:hover{color:var(--ink);border-color:var(--ink)}
+.tiles>p.none{width:100%}
+.sec{padding:20px 2px 18px;border-bottom:1px solid var(--line)}
+.sec[hidden]{display:none}
+.sec h2{font-size:17px;font-weight:700;margin:0;display:flex;align-items:center;gap:9px}
+.sec h2 small{font-weight:500;color:var(--mute);font-size:13px}
+.mk{width:13px;height:13px;flex:none;background:var(--hot);transform:rotate(45deg);border-radius:2px}
+.mk.g{background:#e08a1e;border-radius:50%;transform:none}
+.mk.f{background:var(--ink);transform:none;border-radius:3px}
+.mk.a{background:#7a4fc0;border-radius:4px 50% 4px 50%;transform:none}
+.mk.w{background:var(--ok);transform:none;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.sec>p{color:var(--mute);font-size:13px;margin:3px 0 12px}
+.tiles{display:flex;flex-wrap:wrap;gap:12px 10px}
+.tile{position:relative;width:78px;border:0;background:none;padding:0;display:grid;justify-items:center;align-content:start;gap:6px;font-size:12px;font-weight:600;color:var(--mute);line-height:1.25;word-break:keep-all;text-align:center}
+.tile .em{transition:transform .12s}
+.tile:hover .em{transform:translateY(-2px)}
+.tile.h .em{border-radius:14px;box-shadow:0 0 0 2.5px var(--hot)}
+.tile.a .em{border-radius:14px;box-shadow:0 0 0 2.5px #7a4fc0}.abn{display:block;color:#7a4fc0;font-size:11.5px;font-weight:700}:root[data-theme="dark"] .abn{color:#b99af0}
+.tile.f .em{border-radius:14px;box-shadow:0 0 0 2.5px var(--ink)}
+.tile.g{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 3px 7px}
+.tile.g .em{border-radius:50%}.tile.g .em small{padding:1px 0 5px}
+.tile.g::before{content:"i"/"";position:absolute;top:4px;left:5px;width:14px;height:14px;border-radius:50%;background:#c9a04a;color:#fff;font:italic 700 10px/14px Georgia,serif}
+.tile.w .em{border-radius:12px}
+.tile[aria-pressed="true"]{color:var(--ink)}
+.tile.h[aria-pressed="true"] .em,.tile.f[aria-pressed="true"] .em,.tile.a[aria-pressed="true"] .em{outline:3px solid var(--ink);outline-offset:3px}
+.tile.g[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.bg{position:absolute;top:-5px;right:3px;min-width:18px;height:18px;border-radius:9px;font-size:11px;font-weight:700;line-height:18px;color:#fff;text-align:center}
+.bg.ok{background:var(--ok)}.bg.wn{background:var(--warn)}
+.tile.g .bg{top:-6px;right:-4px}
+.none{color:var(--mute);font-size:13.5px;margin:0}
+</style>
+<style>
+.smp{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.smp li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:baseline;font-size:13.5px;word-break:keep-all}
+.smp b{display:inline-flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 9px;font-size:13px}
+.smp b.m{border-color:var(--ink)}
+.smp b em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.sh{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+@media (max-width:520px){.smp li{grid-template-columns:minmax(0,1fr);gap:3px}}
+</style>
+<section class="sec" id="sec-hard">
+  <h2><span class="mk"></span>하드 카운터 <small id="n-hard"></small></h2>
+  <p>교체로 받아내고 반격까지 할 수 있는 상대입니다. 일부만 쓰는 기술에 약점이 있으면 설명에 따로 적었습니다. 타일을 누르면 이유가 나옵니다.</p>
+  <div class="tiles" id="t-hard"><p class="none">데이터를 불러오는 중입니다.</p></div>
+</section>
+<section class="sec" id="sec-gen">
+  <h2><span class="mk g"></span>일반 카운터 <small id="n-gen"></small></h2>
+  <p>자주 쓰는 기술에 약점 없이 교체로 받아낼 수 있는 상대입니다.</p>
+  <div class="tiles" id="t-gen"></div>
+</section>
+<section class="sec" id="sec-face">
+  <h2><span class="mk f"></span>대면 카운터 <small id="n-face"></small></h2>
+  <p>교체로 받기는 어렵지만 대면은 강합니다. ✓는 실전 기록에서 유독 많이 이긴 상대, 나머지는 더 빠르고 주력 기술로 약점을 크게 찌르거나, 공략에서 꼽은 상대입니다.</p>
+  <div class="tiles" id="t-face"></div>
+</section>
+<section class="sec" id="sec-abil">
+  <h2><span class="mk a"></span>특성 카운터 <small id="n-abil"></small></h2>
+  <p>타입이 아니라 특성 덕분에 유리한 상대입니다. 탈을 무시하는 틀깨기, 랭크업을 무시하는 천진, 맹독과 화상을 이겨 내는 독폭주·매직가드 등입니다.</p>
+  <div class="tiles" id="t-abil"></div>
+</section>
+<section class="sec" id="sec-good">
+  <h2><span class="mk w"></span>이 포켓몬이 강한 상대</h2>
+  <p>이 포켓몬이 카운터로 나오는 상대입니다. 누르면 그 포켓몬의 카운터 목록으로 넘어가고, 거기에 이 포켓몬이 있습니다. <span id="n-good"></span></p>
+  <div class="tiles" id="t-good"></div>
+</section>
+<section class="sec" id="sec-smp">
+  <h2><span class="mk" style="background:var(--mute);transform:none;border-radius:3px"></span>자주 보이는 형태 <small>도구 · 성격 · 특성 채용률</small></h2>
+  <p>같은 포켓몬이라도 든 도구에 따라 전혀 다르게 움직입니다. 아래 형태가 모두 나올 수 있다고 보고 대응하세요.</p>
+  <h3 class="sh">도구</h3><ul class="smp" id="smp"></ul>
+  <h3 class="sh">성격</h3><ul class="smp" id="nat"></ul>
+  <div id="abw"><h3 class="sh">특성</h3><ul class="smp" id="abl"></ul></div>
+</section>
+
+<style>
+.more{margin:22px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.more summary{cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}
+.more>summary{padding:14px 16px;text-align:center;font-weight:700;font-size:15.5px}
+.more>summary:hover{background:var(--soft)}
+.more>summary small,.nm>summary small{font-weight:500;color:var(--mute);font-size:12.5px;margin-left:4px}
+.tg{color:var(--mute);font-weight:500;font-size:13px;margin-left:8px}
+.tg::after{content:"[ 펼치기 ]"}.more[open]>summary .tg::after{content:"[ 접기 ]"}
+.more[open]>summary{border-bottom:1px solid var(--line)}
+.mb{padding:4px 16px 18px}
+.nm>summary{font-size:17px;font-weight:700;padding:16px 0 7px;border-bottom:1px solid var(--line)}
+.nm>summary::before{content:"";display:inline-block;width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 11px 2px 3px}
+.nm[open]>summary::before{transform:rotate(45deg);margin-bottom:4px}
+.nm>summary b{color:var(--ok)}
+.nb{padding-top:12px}.nb>p:first-child{color:var(--mute);font-size:13px;margin:0 0 12px}
+.dx-h{color:var(--mute);font-size:13px;margin:3px 0 0}
+.scroll{overflow-x:auto}
+.st{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.st th,.st td{padding:5px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.st th{font-size:12px;color:var(--mute);font-weight:600}
+.st th:first-child{text-align:left;padding-left:0}
+.st thead small{display:block;font-weight:500;font-size:11px}
+.st .bar{width:45%;min-width:90px}
+.st .bar i{display:block;height:9px;border-radius:5px;background:var(--mute);min-width:3px}
+@media (max-width:520px){.st .bar,.st thead th:nth-child(3),.st tfoot td:nth-child(3){display:none}.st th,.st td{padding:5px 4px}}
+.st tfoot td,.st tfoot th{font-weight:700;color:var(--ink)}
+.up{color:var(--ok);font-size:11px;margin-left:4px}.dn{color:var(--hot);font-size:11px;margin-left:4px}
+.ab,.mvd{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;word-break:keep-all}
+.ab b em,.mvd em{font-style:normal;font-weight:500;color:var(--mute);font-size:12px;margin-left:6px}
+.ab p,.mvd p{margin:1px 0 0;color:var(--mute)}
+.mvd li{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 11px}
+.mvd .h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.mvd .n{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
+.ch{color:var(--warn);font-size:12.5px;font-weight:600}
+.spd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.spd i{display:block;height:9px;border-radius:5px;background:var(--mute)}.spd i.w{background:var(--ok)}
+.spd .tie{color:var(--warn);font-weight:700}
+.spb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.spb button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.spb button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spw{max-height:560px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.sp{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.sp th,.sp td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.sp th:first-child{text-align:left;white-space:normal;word-break:keep-all}
+.sp thead th{position:sticky;top:0;background:var(--soft);z-index:1;font-size:12.5px}
+.sp thead button{text-align:right;line-height:1.3;border:0;background:none;padding:0;font-weight:700;color:var(--mute)}
+.sp thead [aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sp tbody th button{border:0;background:none;padding:0;font-weight:600;text-align:left}
+.sp tbody th small{display:block;color:var(--mute);font-weight:500;font-size:11px;white-space:nowrap}
+.sp tbody th{position:sticky;left:0;background:var(--panel)}.sp thead th:first-child{left:0;z-index:2}
+.sp .fa{color:var(--hot);font-weight:700}.sp .eq{color:var(--warn);font-weight:700}.sp .lo{color:var(--mute)}
+.sp .rare{opacity:.5}
+.sp tr.me>*{background:color-mix(in srgb,var(--ink) 11%,var(--panel))}
+@media (max-width:520px){.sp th,.sp td{padding:6px 5px;font-size:12.5px}.sp thead th{font-size:11.5px}}
+.spn{font-size:13.5px;margin:8px 0 0;word-break:keep-all}
+</style>
+
+<details class="more" id="more" hidden>
+  <summary>상세정보 <small id="dx-g"></small><span class="tg"></span></summary>
+  <div class="mb dx">
+  <details class="nm" id="nm-s" open><summary><b>1.</b> 종족값</summary><div class="nb"><div class="scroll" id="dx-s"></div></div></details>
+  <details class="nm" id="nm-a" open><summary><b>2.</b> 특성</summary><div class="nb"><ul class="ab" id="dx-a"></ul></div></details>
+  <details class="nm" id="nm-m" open><summary><b>3.</b> 채용 기술</summary><div class="nb"><ul class="mvd" id="dx-m"></ul></div></details>
+  <details class="nm" id="nm-sp" open><summary><b>4.</b> 전체 스피드표 <small id="sp-n"></small></summary><div class="nb">
+  <p>기준을 고르면 <b id="sp-b"></b>보다 <span class="sp"><span class="fa">빠른 값</span>, <span class="eq">같은 값</span></span>에 색이 붙습니다. 열 제목을 누르면 그 열의 빠른 순으로 정렬됩니다.</p>
+  <div class="spb" id="sp-l" role="group" aria-label="비교 기준"></div>
+  <div class="spw" id="sp-w" tabindex="0" role="region" aria-label="전체 스피드표"></div>
+  <p class="spn" style="color:var(--mute);font-size:12.5px">Lv.50 기준입니다. 무보정은 스피드에 능력 포인트를 주지 않은 값, 준속은 최대(32)로 준 값, 최속은 여기에 스피드가 오르는 성격까지 더한 값입니다. 랭크업은 이름 아래에 적힌 기술을 한 번 쓴 뒤의 값이며(+1랭크 1.5배, +2랭크 2배), 그 기술이 채용 기술 상위 10개에 있는 포켓몬만 나옵니다. 메가진화형은 메가스톤을 들어 스카프를 쓸 수 없습니다. 흐린 값은 구애스카프가 채용 도구 상위 10개에 없는 포켓몬입니다. 스카프와 랭크업을 겹친 값, 특성, 날씨, 순풍, 확률로 오르는 원시의힘은 넣지 않았습니다.</p>
+</div></details>
+  </div>
+</details>
+
+<style>
+.foot{color:var(--mute);font-size:12.5px;padding:18px 2px 40px}
+.foot ul{margin:8px 0 0;padding-left:18px}.foot a{color:inherit}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key .bg{position:static}
+</style>
+<footer class="foot">
+  <div class="key"><span><i class="bg ok">✓</i>실전 기록에서도 카운터로 확인</span><span><i class="bg wn">!</i>일부가 채용한 기술에 약점</span></div>
+  <ul>
+    <li>기준: 시즌 M-9 싱글 랭크 배틀 사용률 순위에 있는 288마리 전체, 2026년 12월 23일 00:39 갱신분. 출처는 <a href="https://champs.pokedb.tokyo/pokemon/list?season=9&rule=0">배틀 데이터베이스 챔피언스</a>입니다.</li>
+    <li>카운터는 사용률 70위 안의 포켓몬을 먼저 보여 주고, 71위부터는 "덜 쓰이는 카운터"로 따로 묶었습니다. 순위가 낮은 포켓몬은 쓰는 사람이 적어 채용률과 기록이 덜 정확할 수 있습니다.</li>
+    <li>카운터와 설명 문장은 채용 기술, 타입, 특성, 종족값 데이터로 자동 작성했습니다. 승률이 아닙니다. 대면 카운터 일부에만 피해량 어림값을 썼고, 도구 효과와 실제 노력치 배분은 반영하지 않았습니다.</li>
+    <li>종족값과 특성·기술 설명은 <a href="https://pokeapi.co/">PokeAPI</a>, 챔피언스의 기술 위력·명중·PP는 <a href="https://serebii.net/pokemonchampions/moves.shtml">Serebii</a> 기술표에서 가져왔습니다. 설명 문장은 본가 게임 문장이며, 확인된 챔피언스 변경점은 따로 표시했습니다.</li>
+    <li>공략 출처는 <a href="https://gamewith.jp/pokemon-champions/554146">게임위드</a> 육성 글의 싱글 "상대하기 힘든 포켓몬" 목록과 유튜브 <a href="https://www.youtube.com/@눈파티">눈파티</a> 영상에서 확인한 발언입니다. "이전 규칙"은 레귤레이션 M-D보다 앞선 때의 내용입니다.</li>
+    <li>포켓몬 이미지는 <a href="https://github.com/PokeAPI/sprites">PokeAPI</a>에서 가져온 도감 일러스트이며 저작권은 포켓몬(닌텐도·크리처스·게임프리크)에 있습니다. 팬이 만든 비공식 사이트이며 포켓몬 공식 서비스가 아닙니다.</li>
+  </ul>
+</footer>
+</main>
+
+<aside id="aside"></aside>
+</div>
+
+<style>
+.panel{background:var(--panel);border-radius:18px;padding:18px;box-shadow:0 8px 26px rgba(22,32,52,.09)}
+#aside .panel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  background:linear-gradient(var(--panel) 40%,transparent) top/100% 34px no-repeat local,
+  linear-gradient(transparent,var(--panel) 60%) bottom/100% 34px no-repeat local,
+  radial-gradient(farthest-side at 50% 0,color-mix(in srgb,var(--ink) 30%,transparent),transparent) top/100% 11px no-repeat scroll,
+  radial-gradient(farthest-side at 50% 100%,color-mix(in srgb,var(--ink) 30%,transparent),transparent) bottom/100% 11px no-repeat scroll,
+  var(--panel)}
+main>.panel{margin:14px 0 4px;border:2px solid var(--ink)}
+.ph{display:flex;align-items:center;gap:12px}
+.vs{display:flex;align-items:center;gap:6px;flex:none}
+.vs .em{border-radius:12px}
+.vs .ar{font-size:13px;color:var(--mute)}
+.pt{font-size:19px;font-weight:700;line-height:1.3;margin:0;text-wrap:balance;word-break:keep-all}
+@media (max-width:520px){.ph{flex-wrap:wrap}.pt{flex-basis:100%}}
+.pb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pb span{font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid currentColor}
+.pb .kind{color:#fff;background:var(--hot);border-color:var(--hot)}
+.pb .kind.g{background:#c97a15;border-color:#c97a15}.pb .kind.a{background:#7a4fc0;border-color:#7a4fc0}.pb .kind.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pb .ok{color:var(--ok)}.pb .wn{color:var(--warn)}
+.go{margin-left:auto;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.go:hover{background:var(--ink);color:var(--bg)}
+.blk{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}
+.blk h3{font-size:14px;font-weight:700;margin:0 0 7px;display:flex;align-items:center;gap:8px}
+.blk h3 i{font-style:normal;font-family:var(--disp);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;flex:none}
+.blk ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;word-break:keep-all}
+.cap{font-size:12px;color:var(--mute);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:2px 7px;background:var(--soft)}
+.chip b{font-variant-numeric:tabular-nums}
+.chip em{font-style:normal;color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.chip.gd{border-color:color-mix(in srgb,var(--ok) 55%,var(--panel));background:color-mix(in srgb,var(--ok) 10%,var(--panel))}.chip.gd b{color:var(--ok)}
+.chip.bd{border-color:color-mix(in srgb,var(--hot) 55%,var(--panel));background:color-mix(in srgb,var(--hot) 9%,var(--panel))}.chip.bd b{color:var(--hot)}
+.blk.care ul{color:var(--warn)}.blk.care li span{color:var(--ink)}
+</style>
+<template id="tp"><div class="panel" id="panel" aria-live="polite"></div></template>
+
+<script src="tech.js"></script>
+<script>
+const TC={"노말":"#8a8f7a","불꽃":"#e8641f","물":"#2f7fd8","전기":"#c99700","풀":"#3f9c4a","얼음":"#2fa5b8","격투":"#bf4530","독":"#9645b8","땅":"#b07f2e","비행":"#6f8fe0","에스퍼":"#dc3f77","벌레":"#7f9a14","바위":"#94834f","고스트":"#5e56a8","드래곤":"#4a5fd8","악":"#57495f","강철":"#5a8496","페어리":"#d463ad"};
+const SECS=[["hard","h",64],["gen","g",46],["face","f",58],["abil","a",58]];
+const KIND={hard:["하드 카운터",""],gen:["일반 카운터","g"],face:["대면 카운터","f"],abil:["특성 카운터","a"]};
+const $=id=>document.getElementById(id);
+const wide=matchMedia("(min-width:1040px)");
+let D=[],R={},X=null,S={sel:13,pick:null,q:"",type:"",list:false,more:{}};
+const panel=$("tp").content.firstElementChild.cloneNode(true);
+
+function em(d,s){
+  const c=t=>t==="전기"?"#f8cf2e":TC[t],a=c(d.t[0]),b=d.t[1]?c(d.t[1]):a; // 단일 타입은 한 가지 색. 아이콘의 전기는 밝은 노란색
+  return `<span class="em" aria-hidden="true" style="--a:${a};--b:${b};--s:${s}px;width:${s}px;height:${s}px"><img src="img/${d.id}.webp" alt="" width="${s}" height="${s}" decoding="async" onerror="this.outerHTML='<b>${d.mono}</b>'"></span>`;
+}
+function chip(c,mode){
+  const m=c[2],low=m==="무효"||m==="⅛"||m==="½"||m==="¼",high=m==="2"||m==="4";
+  const cls=mode==="def"?(low?"gd":high?"bd":""):(high?"gd":"");
+  return `<span class="chip ${cls}"><span class="dot" style="--c:${TC[c[1]]}"></span>${c[0]}<b>${m==="무효"?"무효":"×"+m}</b><em>${c[3]}%</em></span>`;
+}
+function matches(){
+  const q=S.q.trim().replace(/\s/g,"");
+  const n=d=>d.k.replace(/\s/g,"");
+  return D.filter(d=>(!S.type||d.t.includes(S.type))&&(!q||n(d).includes(q))).sort((a,b)=>(n(b)===q)-(n(a)===q)||a.r-b.r); // 이름이 똑같으면 먼저
+}
+const monBtn=d=>`<button type="button" class="mon" data-go="${d.r}"><span class="dot" style="--c:${TC[d.t[0]]}"></span>${d.k}<small>${d.r}위</small></button>`;
+
+function drawCard(){
+  const d=R[S.sel];
+  $("face").innerHTML=em(d,104);
+  $("meta").innerHTML=`<strong>${d.k}</strong><span class="mon" style="border:0;background:none;padding:0"><small>사용률 ${d.r}위</small></span>${d.t.map(t=>`<span class="tp" style="--c:${TC[t]}">${t}</span>`).join("")}<button type="button" class="lbtn" id="listBtn" aria-expanded="${S.list}">${S.list?"목록 닫기":"전체 목록에서 고르기"}</button>${X?'<button type="button" class="lbtn" id="dxBtn" style="margin-left:0">종족값·기술 자료</button><button type="button" class="lbtn" id="spBtn" style="margin-left:0">스피드표</button>':""}`;
+  $("amv").innerHTML=d.mv.map(m=>`<span class="mv">${m[1]?`<span class="dot" style="--c:${TC[m[1]]}"></span>`:""}${m[0]}<em>${m[2]}%</em></span>`).join("");
+}
+function drawSug(){
+  const q=S.q.trim();
+  $("sug").innerHTML=q&&!(matches().length===1&&matches()[0].r===S.sel&&q===R[S.sel].k)?matches().slice(0,8).map(monBtn).join(""):"";
+}
+function drawList(){
+  $("list").hidden=!S.list;
+  if(!S.list)return;
+  $("types").innerHTML=Object.keys(TC).map(t=>`<button type="button" class="tchip" data-t="${t}" aria-pressed="${S.type===t}"><span class="dot" style="--c:${TC[t]}"></span>${t}</button>`).join("");
+  const l=D.filter(d=>!S.type||d.t.includes(S.type));
+  $("grid").innerHTML=l.map(monBtn).join("")||`<p class="none">이 타입의 포켓몬이 없어요.</p>`;
+}
+function drawSecs(){
+  const d=R[S.sel];
+  for(const [k,c,s] of SECS){
+    const all=d[k]||=[],rare=all.filter(x=>x.rare).length,open=S.more[k]||S.pick&&S.pick[0]===k&&all.some(x=>x.rare&&x.r===S.pick[1]);
+    const l=open?all:all.filter(x=>!x.rare);
+    $("n-"+k).textContent=all.length?(all.length-rare)+"마리"+(rare?` + 덜 쓰이는 ${rare}마리`:""):"";
+    $("t-"+k).innerHTML=l.map(x=>{const o=R[x.r],on=S.pick&&S.pick[0]===k&&S.pick[1]===x.r;
+      return `<button type="button" class="tile ${c}" data-sec="${k}" data-r="${x.r}" aria-pressed="${!!on}">${em(o,s)}${x.ok?'<span class="bg ok" role="img" aria-label="실전 기록에서도 확인" title="실전 기록에서도 확인">✓</span>':x.warn?'<span class="bg wn" role="img" aria-label="일부 기술 주의" title="일부가 채용한 기술에 약점">!</span>':""}<span>${o.k}${x.ab?`<small class="abn">${x.mg?"메가 ":""}${x.ab}</small>`:""}</span></button>`}).join("")+(rare?`<button type="button" class="mbtn" data-more="${k}" aria-expanded="${!!open}">${open?"덜 쓰이는 카운터 접기":`덜 쓰이는 카운터 ${rare}마리 더 보기`}</button>`:"");
+  }
+  const main=k=>d[k].some(x=>!x.rare);
+  if(!d.hard.length)$("t-hard").innerHTML=`<p class="none">완벽하게 받아내는 하드 카운터가 없는 포켓몬이에요. 일반 카운터로 버티거나 대면 카운터로 처리하세요.</p>`;
+  for(const k of ["hard","gen"])if(d[k].length&&!main(k))$("t-"+k).insertAdjacentHTML("afterbegin",`<p class="none">상위 70위 안에는 없고, 덜 쓰이는 포켓몬 중에 있어요.</p>`);
+  if(!d.gen.length)$("t-gen").innerHTML=`<p class="none">더 추천할 일반 카운터가 없어요.</p>`;
+  $("smp").innerHTML=d.smp.map(x=>`<li><b class="${x[3]?"m":""}">${x[0]}<em>${x[1]}%</em></b><span>${x[2]}</span></li>`).join("");
+  const row=(n,p,t)=>`<li><b>${n}<em>${p}%</em></b><span>${t}</span></li>`;
+  $("nat").innerHTML=d.nat.map(n=>row(n[0],n[2],n[1])).join("")||`<li>뚜렷하게 많이 쓰는 성격이 없습니다.</li>`;
+  $("abw").hidden=!X;
+  if(X)$("abl").innerHTML=X.mons[d.r].ab.filter((a,i)=>!i||a.r>=5).map(a=>row(a.k,a.r,a.n||a.d)).join("");
+  $("sec-face").hidden=!d.face.length;$("sec-abil").hidden=!d.abil.length;
+  $("sec-good").hidden=!d.good.length;
+  $("n-good").textContent=d.goodmore?`(외 ${d.goodmore}마리)`:"";
+  $("t-good").innerHTML=d.good.map(r=>`<button type="button" class="tile w" data-go="${r}">${em(R[r],52)}<span>${R[r].k}</span></button>`).join("");
+}
+const SN=["HP","공격","방어","특수공격","특수방어","스피드"];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+// Lv.50 스피드. 무보정은 능력 포인트 0, 나머지는 32. 메가진화형은 스카프 불가. 랭크업은 해당 기술을 채용한 포켓몬만
+const LN=["무보정","준속","최속","준속+스카프","최속+스카프","준속+랭크업","최속+랭크업"];
+const RUP={"용의춤":1,"나비춤":1,"스케일샷":1,"개척하기":1,"고속이동":2};
+const lines=(b,mega,up)=>{const n=b+52,f=Math.floor(n*11/10),s=v=>mega?null:Math.floor(v*3/2),u=v=>up.length?Math.floor(v*(2+RUP[up[0][0]])/2):null;
+  return [b+20,n,f,s(n),s(f),u(n),u(f)]};
+const lname=(e,j)=>j>4&&e.up.length?LN[j].replace("랭크업",e.up[0][0]):LN[j];
+let SP=[],spSort=2,spBase="0-2";
+function buildSpeed(){
+  SP=D.flatMap(d=>{const x=X.mons[d.r],up=x.mv.filter(m=>RUP[m[0]]);return [{r:d.r,k:d.k,b:x.s[5],v:lines(x.s[5],false,up),sc:x.sc,up},
+    ...x.f.filter(f=>f.r!==null).map(f=>({r:d.r,k:f.k,b:f.s[5],v:lines(f.s[5],true,up),mega:true,up}))]});
+}
+function drawSpeed(center){
+  if(!X)return;
+  const mine=SP.filter(e=>e.r===S.sel);
+  let [fi,li2]=spBase.split("-").map(Number);
+  if(!mine[fi]||mine[fi].v[li2]===null){fi=0;li2=2;spBase="0-2"}
+  const base=mine[fi].v[li2];
+  $("sp-n").textContent=`${D.length}마리 + 메가진화형 ${new Set(SP.filter(e=>e.mega).map(e=>e.k)).size}종`;
+  $("sp-b").textContent=`${mine[fi].k} ${lname(mine[fi],li2)}(${base})`;
+  if(!$("more").open||!$("nm-sp").open)return; // 접혀 있으면 표는 펼칠 때 그린다
+  $("sp-l").innerHTML=mine.map((e,i)=>e.v.map((v,j)=>v===null?"":`<button type="button" data-spb="${i}-${j}" aria-pressed="${spBase===i+"-"+j}">${mine.length>1?e.k+" ":""}${lname(e,j)} <b>${v}</b></button>`).join("")).join("");
+  const val=e=>spSort<0?e.b:e.v[spSort]??-1;
+  const l=SP.filter(e=>e.r===S.sel||!SP.some(y=>y!==e&&y.k===e.k&&(y.r===S.sel||y.r<e.r))).sort((a,b)=>val(b)-val(a)||b.b-a.b||a.r-b.r);
+  const head=["종족값",...LN].map((n,i)=>`<th scope="col"${spSort===i-1?' aria-sort="descending"':""}><button type="button" data-sps="${i-1}">${n.replace("+","<br>+")}</button></th>`).join("");
+  const top=$("sp-w").scrollTop;
+  $("sp-w").innerHTML=`<table class="sp"><thead><tr><th scope="col">포켓몬</th>${head}</tr></thead><tbody>${l.map(e=>`<tr class="${e.r===S.sel?"me":""}${e===mine[fi]?" on":""}"><th scope="row"><button type="button" data-go="${e.r}">${e.k}</button>${e.up.length?`<small>${e.up.map(m=>`${m[0]} +${RUP[m[0]]} · ${m[1]}%`).join("<br>")}</small>`:""}</th><td>${e.b}</td>${e.v.map((v,j)=>v===null?'<td class="lo">–</td>':`<td class="${v>base?"fa":v===base?"eq":"lo"}${(j===3||j===4)&&!e.sc?" rare":""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const w=$("sp-w"),me=w.querySelector("tr.on");
+  w.scrollTop=center?me.offsetTop-w.clientHeight/2:top;
+}
+function drawDex(){
+  $("more").hidden=!X;if(!X)return;
+  const x=X.mons[S.sel],diff=(a,b)=>a===b?"":`<span class="${a>b?"up":"dn"}">${a>b?"+":"−"}${Math.abs(a-b)}</span>`;
+  $("dx-g").textContent=`${x.g} · ${x.w}kg`;
+  const row=(n,i)=>`<tr><th scope="row">${n}</th><td>${x.s[i]}</td><td class="bar"><i style="width:${Math.min(100,x.s[i]/1.8)}%"></i></td>${x.f.map(f=>`<td>${f.s[i]}${diff(f.s[i],x.s[i])}</td>`).join("")}</tr>`;
+  $("dx-s").innerHTML=`<table class="st"><thead><tr><th></th><th>기본</th><th></th>${x.f.map(f=>`<th scope="col">${f.k}<small>${f.t.join("·")}${f.r===null?"":` · 채용 ${f.r}%`}</small></th>`).join("")}</tr></thead><tbody>${SN.map(row).join("")}</tbody><tfoot><tr><th scope="row">합계</th><td>${sum(x.s)}</td><td></td>${x.f.map(f=>`<td>${sum(f.s)}</td>`).join("")}</tr></tfoot></table>`;
+  const ab=(a,t)=>`<li><b>${a.k}<em>${t}</em></b><p>${a.d}</p>${a.n?`<span class="ch">${a.n}</span>`:""}</li>`;
+  $("dx-a").innerHTML=x.ab.map(a=>ab(a,a.r+"%")).join("")+x.f.filter(f=>f.r!==null).map(f=>f.ab.map(a=>ab(a,f.k)).join("")).join("");
+  $("dx-m").innerHTML=x.mv.map(([n,p])=>{const m=X.moves[n];
+    return `<li><div class="h"><span class="dot" style="--c:${TC[m.t]}"></span><b>${n}</b><em style="margin:0">${m.t} · ${m.c}</em><span class="n">${m.p?`위력 ${m.p} · `:""}${m.a?`명중 ${m.a} · `:""}PP ${m.pp} · 채용 ${p}%</span></div><p>${m.d}</p>${m.n?`<span class="ch">챔피언스 변경: ${m.n}</span>`:""}</li>`}).join("");
+}
+function speed(o,d){
+  if(!X)return "";
+  const xo=X.mons[o.r],xd=X.mons[d.r];
+  const of=q=>SP.filter(e=>e.r===q.r&&(!e.mega||X.mons[q.r].f.some(f=>f.k===e.k&&f.r>=30))).flatMap(e=>e.v.map((v,j)=>({k:e.k,n:lname(e,j),v,o:q===o})).filter(z=>z.v!==null));
+  const A=of(o),B=of(d),l=[...A,...B].sort((x,y)=>y.v-x.v),mx=l[0].v;
+  const tie=z=>(z.o?B:A).some(y=>y.v===z.v);
+  const a=xo.s[5],b=xd.s[5],sc=[[o,xo],[d,xd]].filter(z=>z[1].sc>0);
+  return `<div class="blk"><h3><i>⇅</i>스피드 비교</h3><p class="cap">종족값 ${o.k} ${a} · ${d.k} ${b} / 아래는 실제 능력치를 빠른 순으로 · 초록이 ${o.k}</p><div class="spd">${l.map(z=>`<span>${z.k} ${z.n}</span><i class="${z.o?"w":""}" style="width:${z.v/mx*100}%"></i><span class="${tie(z)?"tie":""}">${z.v}${tie(z)?" 동속":""}</span>`).join("")}</div>
+  <p class="spn">${a===b?"스피드 종족값이 같아 성격과 도구에 따라 순서가 갈립니다.":`같은 조건이면 ${a>b?o.k:d.k}${josa(a>b?o.k:d.k,"이","가")} 먼저 움직입니다.`} ${sc.length?"구애스카프 채용률은 "+sc.map(z=>`${z[0].k} ${z[1].sc}%`).join(", ")+"입니다.":"둘 다 구애스카프는 거의 들지 않습니다."}</p></div>`;
+}
+const li=a=>a.map(s=>`<li><span>${s}</span></li>`).join("");
+function detail(o,d){Tech.load().then(()=>{const b=document.getElementById("tech");if(!b||b.dataset.v!==o.r+"-"+d.r)return;const L=Tech.notes(o.r,d.r,4);if(!L.length)return;b.hidden=false;b.innerHTML=`<h3><i>★</i>실전 디테일</h3><p class="cap">${o.k}${josa(o.k,"으로","로").replace("으로",(o.k.charCodeAt(o.k.length-1)-0xAC00)%28===8?"로":"으로")} ${d.k}${josa(d.k,"을","를")} 상대할 때 · 괄호는 채용률</p><ul>${li(L.map(x=>`<b style="color:var(--${x.k==="warn"?"warn":"ok"})">${x.k==="warn"?"주의":"활용"}</b> ${x.t}`))}</ul>`},()=>{})}
+const CARDS={};
+function loadCards(r){return CARDS[r]??=fetch(`cards/${r}.json`).then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{for(const [k] of SECS)for(const x of R[r][k])Object.assign(x,j[k]?.[x.r]);R[r].full=true},e=>{delete CARDS[r];throw e})}
+function drawPanel(){
+  const d=R[S.sel];
+  if(S.pick&&!d.full){
+    panel.innerHTML=`<p class="none">설명을 불러오는 중입니다.</p>`;
+    loadCards(d.r).then(()=>{if(S.sel===d.r)drawPanel()},()=>{if(S.sel===d.r)panel.innerHTML=`<p class="none">설명을 불러오지 못했어요. 타일을 다시 눌러 주세요.</p>`});
+    return;
+  }
+  if(!S.pick){panel.innerHTML=`<p class="none">카운터 타일을 누르면 이유가 여기에 나옵니다.</p>`;return}
+  const [k,r]=S.pick,x=d[k].find(y=>y.r===r),o=R[r],face=k==="face";
+  panel.innerHTML=`<div class="ph"><div class="vs">${em(o,44)}<span class="ar">▶</span>${em(d,44)}</div><h2 class="pt">${o.k}${josa(o.k,"이","가")} ${d.k}에게 강한 이유</h2></div>
+  <div class="pb"><span class="kind ${KIND[k][1]}">${KIND[k][0]}${x.ab?" · "+(x.mg?"메가진화 후 ":"")+x.ab:""}</span>${x.ok?`<span class="ok">${face?"실전 기록으로 확인":"실전 기록에서도 확인"}</span>`:""}${x.pr?'<span style="color:var(--mute)">스피드·화력으로 선정</span>':""}${x.sr?'<span style="color:var(--mute)">공략에서 꼽음</span>':""}${x.warn?'<span class="wn">일부 기술 주의</span>':""}<button type="button" class="go" data-go="${r}">${o.k}의 카운터 보기</button></div>
+  <div class="blk"><h3><i>1</i>${d.k}의 움직임</h3><ul>${li(d.plan)}</ul></div>
+  <div class="blk"><h3><i>2</i>${face||k==="abil"?"왜 유리한가":"왜 받아낼 수 있나"}</h3><p class="cap">${d.k}의 기술을 ${o.k}${josa(o.k,"이","가")} 받는 배율 · 채용률</p><div class="chips">${x.chips.map(c=>chip(c,"def")).join("")}</div><ul>${li(x.why)}</ul>${x.src?`<p class="cap">공략 출처: ${x.src.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${s[0]}</a>${s[1]?"":"(이전 규칙)"}`).join(" · ")}</p>`:""}</div>
+  <div class="blk"><h3><i>3</i>이렇게 반격합니다</h3>${x.rep.length?`<p class="cap">${o.k}의 기술이 ${d.k}에게 들어가는 배율 · 채용률</p><div class="chips">${x.rep.map(c=>chip(c,"atk")).join("")}</div>`:""}<ul>${li(x.atk)}</ul></div>
+  <div class="blk" id="tech" data-v="${o.r}-${d.r}" hidden></div>
+  ${speed(o,d)}
+  ${x.care.length?`<div class="blk care"><h3><i>!</i>조심할 점</h3><ul>${li(x.care)}</ul></div>`:""}`;
+  detail(o,d);
+  panel.scrollTop=0;
+}
+function josa(w,a,b){
+  const m=w.replace(/\([^)]*\)$/,"").replace(/[^0-9A-Za-z가-힣]+$/,""),c=m.charCodeAt(m.length-1);
+  if(c>=0xAC00&&c<=0xD7A3)return (c-0xAC00)%28?a:b;
+  return /[0136-8LMNR]$/i.test(m)?a:b;
+}
+function place(){
+  if(wide.matches||!S.pick)$("aside").appendChild(panel);
+  else $("sec-"+S.pick[0]).after(panel);
+}
+function firstPick(d){for(const f of [x=>!x.rare,x=>1])for(const [k] of SECS){const x=d[k].find(f);if(x)return [k,x.r]}return null}
+function select(r,keepPick){
+  S.sel=r;S.more={};S.q=R[r].k;$("q").value=S.q;$("msg").textContent="";S.list=false;
+  if(!keepPick)S.pick=firstPick(R[r]);
+  try{if(location.hash!=="#p"+r)location.hash="p"+r}catch(e){}
+  drawAll();
+}
+function drawAll(){drawCard();drawSug();drawList();drawSecs();drawDex();drawSpeed(true);drawPanel();place()}
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");
+  if(go){select(+go.dataset.go);window.scrollTo({top:0,behavior:"smooth"});return}
+  const t=e.target.closest(".tile[data-sec]");
+  if(t){S.pick=[t.dataset.sec,+t.dataset.r];drawSecs();drawPanel();place();if(!wide.matches)panel.scrollIntoView({behavior:"smooth",block:"nearest"});return}
+  const mo=e.target.closest("[data-more]");
+  if(mo){const k=mo.dataset.more,o=mo.getAttribute("aria-expanded")==="true";S.more[k]=!o;if(o&&S.pick[0]===k&&R[S.sel][k].some(x=>x.rare&&x.r===S.pick[1]))S.pick=firstPick(R[S.sel]);drawSecs();drawPanel();place();document.querySelector(`[data-more="${k}"]`).focus({preventScroll:true});return}
+  const ty=e.target.closest("[data-t]");
+  if(ty){S.type=S.type===ty.dataset.t?"":ty.dataset.t;drawList();return}
+  const sb=e.target.closest("[data-spb]");
+  if(sb){spBase=sb.dataset.spb;drawSpeed();document.querySelector(`[data-spb="${spBase}"]`).focus();return}
+  const ss=e.target.closest("[data-sps]");
+  if(ss){spSort=+ss.dataset.sps;drawSpeed(true);document.querySelector(`[data-sps="${spSort}"]`).focus();return}
+  if(e.target.closest("#spBtn")){openMore("nm-sp");return}
+  if(e.target.closest("#dxBtn")){openMore("nm-s");return}
+  if(e.target.closest("#listBtn")){S.list=!S.list;drawCard();drawList()}
+});
+function openMore(id){$("more").open=true;$(id).open=true;drawSpeed(true);$(id).scrollIntoView({behavior:"smooth"})}
+// 접혀 있을 때는 표 위치를 잴 수 없으므로 펼칠 때 고른 포켓몬 줄로 다시 맞춘다
+for(const id of ["more","nm-sp"])$(id).addEventListener("toggle",()=>{if(X&&$("more").open&&$("nm-sp").open)drawSpeed(true)});
+$("q").addEventListener("input",e=>{S.q=e.target.value;$("msg").textContent="";drawSug()});
+$("srch").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!S.q.trim()){$("msg").textContent="이름을 입력하거나 전체 목록에서 골라 주세요.";return}
+  const l=matches();
+  if(!l.length){$("msg").textContent="찾지 못했어요. 챔피언스 싱글 사용률 집계에 있는 포켓몬만 조회할 수 있어요.";return}
+  select(l[0].r);
+});
+$("themeBtn").addEventListener("click",()=>{
+  const el=document.documentElement,cur=el.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  el.dataset.theme=cur==="dark"?"light":"dark";
+});
+wide.addEventListener("change",place);
+function fromHash(){const m=/^#p(\d+)$/.exec(location.hash);return m&&R[+m[1]]?+m[1]:0}
+addEventListener("hashchange",()=>{const r=fromHash();if(r&&r!==S.sel)select(r)});
+function start(saved){
+  const h=fromHash();
+  if(saved&&R[saved.sel]){S.sel=saved.sel;S.type=saved.type||"";S.pick=saved.pick||null}
+  if(h){if(h!==S.sel)S.pick=null;S.sel=h}
+  const d=R[S.sel];
+  if(!S.pick||!d[S.pick[0]]||!d[S.pick[0]].some(y=>y.r===S.pick[1]))S.pick=firstPick(d);
+  S.q=d.k;$("q").value=S.q;S.list=false;
+  drawAll();
+  window.claude?.hot?.snapshot?.(()=>({sel:S.sel,type:S.type,pick:S.pick}));
+}
+const extra=fetch("extra.json").then(r=>r.ok?r.json():null).catch(()=>null); // 없어도 카운터 화면은 그대로 동작
+fetch("data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{
+  X=await extra;D=j;R=Object.fromEntries(D.map(d=>[d.r,d]));
+  // 특성 카운터도 반대쪽 "강한 상대"에 넣는다
+  for(const d of D)for(const x of d.abil||=[]){const o=R[x.r];if(!o.good.includes(d.r)&&!["hard","gen","face"].some(k=>d[k].some(y=>y.r===x.r))){o.gx=(o.gx||0)+1;if(d.r<=70&&o.gx<=6)o.good.push(d.r);else o.goodmore=(o.goodmore||0)+1}}
+  if(X)buildSpeed();
+  window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}).catch(()=>{$("t-hard").innerHTML=`<p class="none">데이터를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.</p>`});
+</script>
+<script src="chat.js"></script>
+</body>
+</html>

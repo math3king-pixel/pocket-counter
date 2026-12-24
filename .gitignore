@@ -1,0 +1,18 @@
+.env
+.env.*
+.vercel
+__pycache__/
+.playwright-mcp/
+# 다른 사람의 저장소와 내려받은 원본 자료, 내부 메모
+references/
+pokedb_md/
+HANDOFF.md
+full.json
+# 큰 영상은 릴리스에 올린 것과 같은 내용
+img/search-demo.gif
+# 지금 쓰지 않는 그림
+img/rotom-phone.webp
+img/rotom-phone-face.webp
+img/big/381.webp
+img/big/384.webp
+img/big/249.webp

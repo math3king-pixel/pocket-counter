@@ -1,0 +1,4178 @@
+{
+"709": {
+"type": "rock",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Acid Armor"
+},
+"151": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense stat by 2 stages."
+},
+"491": {
+"type": "poison",
+"cat": "special",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "Lowers the target's Sp. Def stat by 2 stages."
+},
+"512": {
+"type": "flying",
+"cat": "physical",
+"pp": "16",
+"power": "55",
+"acc": "100",
+"effect": "This move's power is doubled if the user isn't holding an item."
+},
+"367": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the Attack Defense Sp. Atk Sp. Def Speed accuracy or evasiveness of the user or an ally by 2 stages."
+},
+"332": {
+"type": "flying",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "101",
+"effect": "This move never misses."
+},
+"495": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Makes the target move immediately after the user."
+},
+"97": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Speed stat by 2 stages."
+},
+"314": {
+"type": "flying",
+"cat": "special",
+"pp": "20",
+"power": "60",
+"acc": "95",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"403": {
+"type": "flying",
+"cat": "special",
+"pp": "16",
+"power": "75",
+"acc": "95",
+"effect": "Has a 30% chance of making the target flinch."
+},
+"914": {
+"type": "fairy",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Confuses the target if its stats were boosted during the turn this move is used."
+},
+"502": {
+"type": "psychic",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "The user switches spots with one of its allies. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"133": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Sp. Def stat by 2 stages."
+},
+"246": {
+"type": "rock",
+"cat": "special",
+"pp": "8",
+"power": "60",
+"acc": "100",
+"effect": "Has a 10% chance of boosting the user's Attack Defense Sp. Atk Sp. Def and Speed stats by 1 stage."
+},
+"787": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Lowers the target's Sp. Def stat by 1 stage."
+},
+"895": {
+"type": "water",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"453": {
+"type": "water",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Aqua Ring"
+},
+"392": {
+"type": "water",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Aqua Ring status."
+},
+"872": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Boosts the user's Speed stat by 1 stage."
+},
+"401": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "90",
+"effect": "| Armor Cannon"
+},
+"890": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "Lowers the user's Defense and Sp. Def stats by 1 stage."
+},
+"597": {
+"type": "fairy",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts an ally's Sp. Def stat by 1 stage."
+},
+"372": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "100",
+"effect": "This move's power is doubled if the target has already taken damage during the turn this move is used."
+},
+"213": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Infatuated status. This move will fail against a target that is the same gender as the user or whose gender is unknown."
+},
+"396": {
+"type": "fighting",
+"cat": "special",
+"pp": "20",
+"power": "80",
+"acc": "101",
+"effect": "This move never misses."
+},
+"783": {
+"type": "electric",
+"cat": "physical",
+"pp": "12",
+"power": "110",
+"acc": "100",
+"effect": "Boosts the user's Speed stat by 1 stage. This move's type depends on Morpeko's form."
+},
+"694": {
+"type": "ice",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's side the Aurora Veil status for 5 turns. This move can be used only in snow."
+},
+"419": {
+"type": "ice",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "100",
+"effect": "This move's power is doubled if the target has already dealt damage to the user with a move in the same turn."
+},
+"853": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "90",
+"effect": "Has a 30% chance of confusing the target. If this move misses or fails the user takes damage equal to 1/2 of its max HP."
+},
+"608": {
+"type": "fairy",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 1 stage."
+},
+"661": {
+"type": "poison",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself from incoming moves for the turn. Any attackers that use contact moves against the user during this turn become poisoned. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"839": {
+"type": "poison",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "100",
+"effect": "Has a 50% chance of poisoning the target. This move's power is doubled if the target is poisoned or badly poisoned."
+},
+"226": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user switches out of battle to be replaced by another party Pokémon. If the user had any stat changes a substitute or other such effects they will be passed on to the Pokémon switching in."
+},
+"690": {
+"type": "flying",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "If the user is hit by a contact move before it uses this move the attacker will be burned."
+},
+"251": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The target is attacked as many times as the number of Pokémon in the user's party. Pokémon that have fainted or have a status condition are not counted. This move's power is calculated based on the Attack stats of the party Pokémon."
+},
+"562": {
+"type": "poison",
+"cat": "special",
+"pp": "12",
+"power": "120",
+"acc": "90",
+"effect": "This move fails unless the user has eaten a Berry during the battle."
+},
+"187": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user loses 1/2 of its max HP to boost its Attack stat to its sixth stage. This move fails if the user doesn't have enough remaining HP."
+},
+"20": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "15",
+"acc": "85",
+"effect": "Gives the target the Bound status."
+},
+"44": {
+"type": "dark",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "Has a 30% chance of making the target flinch."
+},
+"891": {
+"type": "fire",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"841": {
+"type": "ghost",
+"cat": "special",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 1 stage."
+},
+"307": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"299": {
+"type": "fire",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "90",
+"effect": "Has a 10% chance of burning the target. This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"59": {
+"type": "ice",
+"cat": "special",
+"pp": "8",
+"power": "110",
+"acc": "70",
+"effect": "Has a 10% chance of freezing targets. This move never misses in snow."
+},
+"335": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives the target the Can't Escape status."
+},
+"776": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "The damage dealt by this move is calculated using the user's Defense stat instead of its Attack stat."
+},
+"34": {
+"type": "normal",
+"cat": "physical",
+"pp": "16",
+"power": "85",
+"acc": "100",
+"effect": "Has a 30% chance of paralyzing the target. If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"198": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "30",
+"acc": "90",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"586": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "140",
+"acc": "100",
+"effect": "| Bounce"
+},
+"340": {
+"type": "flying",
+"cat": "physical",
+"pp": "8",
+"power": "85",
+"acc": "85",
+"effect": "The user gains the Sky-High status on the turn this move is used then attacks on the following turn. This move has a 30% chance of paralyzing the target."
+},
+"413": {
+"type": "flying",
+"cat": "physical",
+"pp": "16",
+"power": "120",
+"acc": "100",
+"effect": "The user takes 1/3 of the damage dealt by this move."
+},
+"784": {
+"type": "dragon",
+"cat": "physical",
+"pp": "16",
+"power": "60",
+"acc": "100",
+"effect": "Lowers targets' Attack stats by 1 stage."
+},
+"280": {
+"type": "fighting",
+"cat": "physical",
+"pp": "16",
+"power": "75",
+"acc": "100",
+"effect": "Removes the Light Screen Reflect and Aurora Veil statuses on the target's side."
+},
+"693": {
+"type": "dark",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "| Bug Bite"
+},
+"450": {
+"type": "bug",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "If the target is holding a Berry the user eats that Berry and gains its effect."
+},
+"405": {
+"type": "bug",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"339": {
+"type": "fighting",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack and Defense stats by 1 stage."
+},
+"523": {
+"type": "ground",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "Lowers targets' Speed stats by 1 stage. When Grassy Terrain is active this move's power is halved."
+},
+"418": {
+"type": "steel",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Bullet Seed"
+},
+"331": {
+"type": "grass",
+"cat": "physical",
+"pp": "20",
+"power": "25",
+"acc": "100",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"682": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "130",
+"acc": "100",
+"effect": "The user loses the Fire type. Cures the user of being frozen. This move fails unless it is used by a Fire type."
+},
+"807": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "70",
+"acc": "100",
+"effect": "Burns targets if their stats were boosted during the turn this move is used."
+},
+"347": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Sp. Atk and Sp. Def stats by 1 stage."
+},
+"845": {
+"type": "dark",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "90",
+"effect": "Gives the opponent's side the Spikes status."
+},
+"268": {
+"type": "electric",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Sp. Def stat by 1 stage. The user gains the Electric Boost status."
+},
+"451": {
+"type": "electric",
+"cat": "special",
+"pp": "12",
+"power": "50",
+"acc": "90",
+"effect": "Has a 70% chance of boosting the user's Sp. Atk stat by 1 stage."
+},
+"204": {
+"type": "fairy",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 2 stages."
+},
+"886": {
+"type": "water",
+"cat": "special",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 1 stage."
+},
+"881": {
+"type": "ice",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Summons snow for 5 turns. The user switches out of battle to be replaced by another party Pokémon."
+},
+"509": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "90",
+"effect": "If there are other Pokémon in the target's party that can switch into battle the target is forced to switch out of battle and is replaced by one of those Pokémon at random."
+},
+"691": {
+"type": "dragon",
+"cat": "special",
+"pp": "8",
+"power": "110",
+"acc": "100",
+"effect": "Lowers the user's Defense stat by 1 stage."
+},
+"775": {
+"type": "dragon",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user loses 1/3 of its max HP to boost its Attack Defense Sp. Atk Sp. Def and Speed stats by 1 stage. This move fails if the user doesn't have enough remaining HP."
+},
+"499": {
+"type": "poison",
+"cat": "special",
+"pp": "16",
+"power": "50",
+"acc": "101",
+"effect": "Removes all stat changes from the target. This move never misses."
+},
+"370": {
+"type": "fighting",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "Lowers the user's Defense and Sp. Def stats by 1 stage."
+},
+"811": {
+"type": "fighting",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Boosts allies' Attack and Defense stats by 1 stage."
+},
+"489": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack and Defense stats as well as its accuracy by 1 stage."
+},
+"894": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The user retaliates to deal 150% of the damage it took from an opponent's move during the turn this move is used."
+},
+"109": {
+"type": "ghost",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Confuses the target."
+},
+"160": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user becomes the same type as the move at the top of the list of moves it knows."
+},
+"176": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Changes the user's type so that the type of move last used by the target will either be not very effective or have no effect on the user."
+},
+"383": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user mimics the move that was last used. This move fails if no other move has been used yet."
+},
+"810": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Causes all other Pokémon on the field to lose their held items."
+},
+"322": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense and Sp. Def stats by 1 stage."
+},
+"538": {
+"type": "grass",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense stat by 3 stages."
+},
+"178": {
+"type": "grass",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers targets' Speed stats by 2 stages."
+},
+"68": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "The user retaliates to deal double the damage it took from an opponent's physical move during the turn this move is used."
+},
+"756": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Swaps the statuses affecting the user's side of the field with the statuses affecting the opponent's side of the field."
+},
+"343": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "If the user is not already holding an item it steals the target's held item."
+},
+"152": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "95",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"238": {
+"type": "fighting",
+"cat": "physical",
+"pp": "8",
+"power": "100",
+"acc": "80",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"440": {
+"type": "poison",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "Has a 10% chance of poisoning the target. This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"242": {
+"type": "dark",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of lowering the target's Defense stat by 1 stage."
+},
+"306": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "95",
+"effect": "Has a 50% chance of lowering the target's Defense stat by 1 stage."
+},
+"462": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "The more HP the target has left, the greater this move's power (ranging between 1 and 120)."
+},
+"174": {
+"type": "ghost",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Ghost-type: The user loses 1/2 of its max HP to give the target the Cursed status.Non-Ghost-type: Lowers the user's Speed stat by 1 stage and boosts its Attack and Defense stats by 1 stage."
+},
+"399": {
+"type": "dark",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of making the target flinch."
+},
+"663": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "100",
+"effect": "This move ignores the target's stat changes when dealing damage."
+},
+"605": {
+"type": "fairy",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "| Decorate"
+},
+"777": {
+"type": "fairy",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the target's Attack and Sp. Atk stats by 2 stages."
+},
+"432": {
+"type": "flying",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Lowers the target's evasiveness by 1 stage. Removes statuses such as Reflect Spikes and Safeguard as well as any terrain."
+},
+"194": {
+"type": "ghost",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Destiny Bound status. This move fails if used in succession."
+},
+"197": {
+"type": "fighting",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself from incoming moves for the turn. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"91": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "The user gains the Underground status on the turn this move is used then attacks on the following turn."
+},
+"827": {
+"type": "poison",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of leaving the target poisoned paralyzed or asleep."
+},
+"50": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Move Disabled status for 4 turns."
+},
+"435": {
+"type": "electric",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of paralyzing targets."
+},
+"291": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "The user gains the Submerged status on the turn this move is used then attacks on the following turn."
+},
+"867": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The Abilities of the user and its ally become the same as the target's."
+},
+"458": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "35",
+"acc": "90",
+"effect": "The user attacks twice in a row."
+},
+"892": {
+"type": "electric",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "The user loses the Electric type. This move fails unless it is used by an Electric type."
+},
+"104": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's evasiveness by 1 stage."
+},
+"38": {
+"type": "normal",
+"cat": "physical",
+"pp": "16",
+"power": "120",
+"acc": "100",
+"effect": "The user takes 1/3 of the damage dealt by this move."
+},
+"434": {
+"type": "dragon",
+"cat": "special",
+"pp": "8",
+"power": "130",
+"acc": "90",
+"effect": "Lowers the user's Sp. Atk stat by 2 stages."
+},
+"913": {
+"type": "dragon",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Gives allies a Critical-Hit Ratio Boost. Dragon types receive a 2-stage boost. All other types receive a 1-stage boost."
+},
+"337": {
+"type": "dragon",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "| Dragon Dance"
+},
+"349": {
+"type": "dragon",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack and Speed stats by 1 stage."
+},
+"751": {
+"type": "dragon",
+"cat": "physical",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "The user attacks twice in a row. If there are 2 opposing Pokémon each of them is attacked once."
+},
+"820": {
+"type": "dragon",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "100",
+"effect": "The less HP the user has left, the lower this move's power (ranging between 1 and 150)."
+},
+"406": {
+"type": "dragon",
+"cat": "special",
+"pp": "12",
+"power": "85",
+"acc": "100",
+"effect": "| Dragon Rush"
+},
+"407": {
+"type": "dragon",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "75",
+"effect": "Has a 20% chance of making the target flinch. If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"525": {
+"type": "dragon",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "90",
+"effect": "If there are other Pokémon in the target's party that can switch into battle the target is forced to switch out of battle and is replaced by one of those Pokémon at random."
+},
+"409": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"577": {
+"type": "fairy",
+"cat": "special",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "The user's HP is restored by 3/4 of the damage dealt by this move."
+},
+"65": {
+"type": "flying",
+"cat": "physical",
+"pp": "20",
+"power": "80",
+"acc": "100",
+"effect": "| Drill Run"
+},
+"529": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "95",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"778": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Lowers the target's Speed stat by 1 stage."
+},
+"814": {
+"type": "flying",
+"cat": "physical",
+"pp": "12",
+"power": "40",
+"acc": "90",
+"effect": "The user attacks twice in a row."
+},
+"223": {
+"type": "fighting",
+"cat": "physical",
+"pp": "8",
+"power": "100",
+"acc": "50",
+"effect": "Confuses the target."
+},
+"414": {
+"type": "ground",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"89": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "100",
+"effect": "This move's power is doubled against targets that have the Underground status. When Grassy Terrain is active this move's power is halved."
+},
+"598": {
+"type": "electric",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Sp. Atk stat by 2 stages."
+},
+"826": {
+"type": "psychic",
+"cat": "special",
+"pp": "8",
+"power": "80",
+"acc": "100",
+"effect": "Removes 3 PP from the move last used by the target."
+},
+"604": {
+"type": "electric",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Turns the entire field into Electric Terrain for 5 turns."
+},
+"582": {
+"type": "electric",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "If this move hits the target before it uses a move its move becomes Electric type for that turn."
+},
+"486": {
+"type": "electric",
+"cat": "special",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The higher the user's Speed stat compared to the target's the greater this move's power (ranging between 40 and 150)."
+},
+"905": {
+"type": "electric",
+"cat": "special",
+"pp": "12",
+"power": "130",
+"acc": "100",
+"effect": "The user gains the Charging status on the turn this move is used then attacks on the following turn. In rain the user does not gain the Charging status and can attack immediately. The user's Sp. Atk stat is boosted by 1 stage on the turn this move is used."
+},
+"527": {
+"type": "electric",
+"cat": "special",
+"pp": "16",
+"power": "55",
+"acc": "95",
+"effect": "Lowers targets' Speed stats by 1 stage."
+},
+"227": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Encore status."
+},
+"283": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "--",
+"acc": "100",
+"effect": "Deals damage to the target equal to its remaining HP minus the user's remaining HP. This move fails if the target's HP is the same as or lower than the user's."
+},
+"203": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "During the turn this move is used if the user takes damage from a move that would knock it out it will endure the hit with 1 HP. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"412": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"494": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Changes the target's Ability to be the same as the user's."
+},
+"284": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "100",
+"effect": "The less HP the user has left the lower this move's power (ranging between 1 and 150)."
+},
+"797": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "If the user is under the effect of Psychic Terrain this move's power is boosted by 50% and its range extends to all opponents."
+},
+"153": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "250",
+"acc": "100",
+"effect": "The user faints upon using this move."
+},
+"326": {
+"type": "psychic",
+"cat": "special",
+"pp": "20",
+"power": "80",
+"acc": "100",
+"effect": "Has a 10% chance of making the target flinch."
+},
+"245": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "80",
+"acc": "100",
+"effect": "| Facade"
+},
+"263": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move's power is doubled if the user is poisoned badly poisoned burned or paralyzed. Although this move is a physical move the damage it deals is not halved when the user is burned."
+},
+"587": {
+"type": "fairy",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Gives all Pokémon on the field the Fairy Locked status."
+},
+"252": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "40",
+"acc": "100",
+"effect": "Makes the target flinch. This move fails unless it is the first move used by the user after it enters a battle."
+},
+"313": {
+"type": "dark",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Sp. Def stat by 2 stages."
+},
+"297": {
+"type": "flying",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 2 stages."
+},
+"364": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "30",
+"acc": "100",
+"effect": "This move can hit a target using a move such as Protect or Detect and removes the effects of those moves."
+},
+"565": {
+"type": "bug",
+"cat": "physical",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Boosts the user's Attack stat by 3 stages if this move knocks out the target."
+},
+"907": {
+"type": "dragon",
+"cat": "special",
+"pp": "8",
+"power": "80",
+"acc": "100",
+"effect": "This move has a 30% chance of its power being doubled."
+},
+"552": {
+"type": "fire",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Has a 50% chance of boosting the user's Sp. Atk stat by 1 stage."
+},
+"515": {
+"type": "fighting",
+"cat": "special",
+"pp": "8",
+"power": "--",
+"acc": "100",
+"effect": "The user faints. This move deals damage to the target equal to the user's remaining HP at the time this move was used."
+},
+"126": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "110",
+"acc": "85",
+"effect": "Has a 10% chance of burning the target."
+},
+"424": {
+"type": "fire",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "95",
+"effect": "Has a 10% chance of burning the target and a 10% chance of making the target flinch."
+},
+"680": {
+"type": "fire",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "Lowers the target's Defense stat by 1 stage."
+},
+"7": {
+"type": "fire",
+"cat": "physical",
+"pp": "16",
+"power": "75",
+"acc": "100",
+"effect": "Has a 10% chance of burning the target."
+},
+"83": {
+"type": "fire",
+"cat": "special",
+"pp": "16",
+"power": "35",
+"acc": "85",
+"effect": "Gives the target the Bound status."
+},
+"660": {
+"type": "bug",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "100",
+"effect": "This move fails unless it is the first move used by the user after it enters a battle."
+},
+"90": {
+"type": "ground",
+"cat": "physical",
+"pp": "8",
+"power": "--",
+"acc": "30",
+"effect": "Knocks out the target. The accuracy of this move is fixed at 30%."
+},
+"175": {
+"type": "normal",
+"cat": "physical",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "The less HP the user has left the greater this move's power (ranging between 20 and 200)."
+},
+"488": {
+"type": "fire",
+"cat": "physical",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Boosts the user's Speed stat by 1 stage."
+},
+"53": {
+"type": "fire",
+"cat": "special",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of burning the target."
+},
+"394": {
+"type": "fire",
+"cat": "physical",
+"pp": "16",
+"power": "120",
+"acc": "100",
+"effect": "Has a 10% chance of burning the target. Cures the user of being frozen. The user also takes 1/3 of the damage dealt by this move."
+},
+"430": {
+"type": "steel",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"260": {
+"type": "dark",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Boosts the target's Sp. Atk stat by 1 stage and confuses it."
+},
+"374": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "This move's power and effects depend on the user's held item. The held item is lost after this move is used."
+},
+"812": {
+"type": "water",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "After attacking the user switches out of battle to be replaced by another party Pokémon."
+},
+"870": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "70",
+"acc": "101",
+"effect": "This move never misses and is always a critical hit."
+},
+"19": {
+"type": "flying",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "95",
+"effect": "The user gains the Sky-High status on the turn this move is used then attacks on the following turn."
+},
+"560": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "95",
+"effect": "The damage dealt by this move is calculated by combining the effectiveness of the move's own type with that of the Flying type. If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"411": {
+"type": "fighting",
+"cat": "special",
+"pp": "8",
+"power": "120",
+"acc": "70",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"116": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user gains a 2-stage Critical-Hit Ratio Boost."
+},
+"264": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "150",
+"acc": "100",
+"effect": "This move fails if the user has already taken damage from a move in the same turn."
+},
+"266": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user redirects opponents' moves toward itself. This effect works only on single-target moves."
+},
+"571": {
+"type": "grass",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Forest Cursed status."
+},
+"492": {
+"type": "dark",
+"cat": "physical",
+"pp": "16",
+"power": "95",
+"acc": "100",
+"effect": "The damage dealt by this move is calculated using the target's Attack stat instead of the user's Attack stat."
+},
+"573": {
+"type": "ice",
+"cat": "special",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move is also super effective against Water-type Pokémon."
+},
+"338": {
+"type": "grass",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"524": {
+"type": "ice",
+"cat": "special",
+"pp": "12",
+"power": "60",
+"acc": "100",
+"effect": "Always a critical hit."
+},
+"248": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "Gives the target's spot the Future Attack status."
+},
+"380": {
+"type": "poison",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the No Ability status."
+},
+"202": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"416": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"893": {
+"type": "steel",
+"cat": "physical",
+"pp": "8",
+"power": "160",
+"acc": "100",
+"effect": "This move can't be used twice in a row."
+},
+"862": {
+"type": "dragon",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Wide Open status until the next time it takes an action."
+},
+"137": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Paralyzes the target."
+},
+"447": {
+"type": "grass",
+"cat": "special",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "The heavier the target the greater this move's power (ranging between 20 and 120)."
+},
+"803": {
+"type": "grass",
+"cat": "physical",
+"pp": "20",
+"power": "55",
+"acc": "100",
+"effect": "If the user is under the effect of Grassy Terrain this move's priority becomes +1."
+},
+"580": {
+"type": "grass",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Turns the entire field into Grassy Terrain for 5 turns."
+},
+"788": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Lowers the target's Defense stat by 1 stage. This move's power is boosted by 50% when the Gravity status is active."
+},
+"356": {
+"type": "psychic",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives the entire field the Gravity status for 5 turns."
+},
+"74": {
+"type": "grass",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack and Sp. Atk stats by 1 stage. In harsh sunlight these stats will be boosted by 2 stages instead."
+},
+"470": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user adds its Defense stat to the target's Defense stat then splits the total in half for them to share. It does the same with each of their Sp. Def stats."
+},
+"385": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user swaps the changes to its Defense and Sp. Def stats with the changes to the target's Defense and Sp. Def stats."
+},
+"12": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "--",
+"acc": "30",
+"effect": "Knocks out the target. The accuracy of this move is fixed at 30%."
+},
+"441": {
+"type": "poison",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "80",
+"effect": "Has a 30% chance of poisoning the target."
+},
+"360": {
+"type": "steel",
+"cat": "physical",
+"pp": "8",
+"power": "--",
+"acc": "100",
+"effect": "The lower the user's Speed stat compared to the target's the greater this move's power (ranging between 1 and 150)."
+},
+"359": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "90",
+"effect": "Lowers the user's Speed stat by 1 stage."
+},
+"912": {
+"type": "steel",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "100",
+"effect": "The more HP the target has left the greater this move's power (ranging between 1 and 100)."
+},
+"114": {
+"type": "ice",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Eliminates every stat change on the entire field."
+},
+"457": {
+"type": "rock",
+"cat": "physical",
+"pp": "8",
+"power": "150",
+"acc": "80",
+"effect": "The user takes 1/2 of the damage dealt by this move."
+},
+"838": {
+"type": "ground",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "Lowers the user's Defense and Sp. Def stats by 1 stage."
+},
+"215": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user cures the status conditions of all the Pokémon in its party including itself as well as its allies."
+},
+"505": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the target's max HP."
+},
+"361": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user faints. The Pokémon taking its place will have its HP fully restored and its status conditions cured."
+},
+"535": {
+"type": "fire",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The more the user outweighs the target the greater this move's power (ranging between 40 and 120). If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"257": {
+"type": "fire",
+"cat": "special",
+"pp": "12",
+"power": "95",
+"acc": "90",
+"effect": "Has a 10% chance of burning targets."
+},
+"484": {
+"type": "steel",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The more the user outweighs the target the greater this move's power (ranging between 40 and 120). If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"270": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the power of an ally's move by 50% during the turn this move is used."
+},
+"506": {
+"type": "ghost",
+"cat": "special",
+"pp": "12",
+"power": "65",
+"acc": "100",
+"effect": "This move's power is doubled if the target has a status condition."
+},
+"667": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "95",
+"acc": "95",
+"effect": "| High Jump Kick"
+},
+"136": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "130",
+"acc": "90",
+"effect": "If this move misses or fails the user takes damage equal to 1/2 of its max HP."
+},
+"32": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "--",
+"acc": "30",
+"effect": "Knocks out the target. The accuracy of this move is fixed at 30%."
+},
+"532": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"336": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the Attack stats of the user and its allies by 1 stage."
+},
+"542": {
+"type": "flying",
+"cat": "special",
+"pp": "12",
+"power": "110",
+"acc": "70",
+"effect": "Has a 30% chance of confusing the target. This move never misses in rain and can hit a target that has the Sky-High status."
+},
+"308": {
+"type": "water",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"56": {
+"type": "water",
+"cat": "special",
+"pp": "8",
+"power": "110",
+"acc": "80",
+"effect": "| Hyper Beam"
+},
+"63": {
+"type": "normal",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"304": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "| Hypnosis"
+},
+"95": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "60",
+"effect": "Puts the target to sleep."
+},
+"58": {
+"type": "ice",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of freezing the target."
+},
+"423": {
+"type": "ice",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "95",
+"effect": "Has a 10% chance of freezing the target and a 10% chance of making the target flinch."
+},
+"665": {
+"type": "ice",
+"cat": "physical",
+"pp": "12",
+"power": "100",
+"acc": "90",
+"effect": "Lowers the user's Speed stat by 1 stage."
+},
+"8": {
+"type": "ice",
+"cat": "physical",
+"pp": "16",
+"power": "75",
+"acc": "100",
+"effect": "Has a 10% chance of freezing the target."
+},
+"420": {
+"type": "ice",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Ice Spinner"
+},
+"861": {
+"type": "ice",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Removes any terrain."
+},
+"556": {
+"type": "ice",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "90",
+"effect": "Has a 30% chance of making the target flinch."
+},
+"333": {
+"type": "ice",
+"cat": "physical",
+"pp": "20",
+"power": "25",
+"acc": "100",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"196": {
+"type": "ice",
+"cat": "special",
+"pp": "16",
+"power": "55",
+"acc": "95",
+"effect": "Lowers targets' Speed stats by 1 stage."
+},
+"286": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Sealing Off status."
+},
+"844": {
+"type": "ghost",
+"cat": "special",
+"pp": "16",
+"power": "65",
+"acc": "100",
+"effect": "Has a 30% chance of burning the target. This move's power is doubled if the target has a status condition."
+},
+"517": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "100",
+"acc": "50",
+"effect": "Burns the target."
+},
+"611": {
+"type": "bug",
+"cat": "special",
+"pp": "20",
+"power": "20",
+"acc": "100",
+"effect": "Gives the target the Bound status."
+},
+"275": {
+"type": "grass",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Ingrained status."
+},
+"689": {
+"type": "psychic",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "The user makes the target reuse the last move it used."
+},
+"334": {
+"type": "steel",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense stat by 2 stages."
+},
+"442": {
+"type": "steel",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of making the target flinch."
+},
+"231": {
+"type": "steel",
+"cat": "physical",
+"pp": "16",
+"power": "100",
+"acc": "75",
+"effect": "Has a 30% chance of lowering the target's Defense stat by 1 stage."
+},
+"746": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "The user and target gain the Jaw Locked status."
+},
+"857": {
+"type": "water",
+"cat": "physical",
+"pp": "16",
+"power": "60",
+"acc": "100",
+"effect": "| King's Shield"
+},
+"588": {
+"type": "steel",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself from incoming attacks for the turn and changes into its Shield Forme. Any attackers that use contact moves against the user during this turn will have their Attack stats lowered by 1 stage. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"282": {
+"type": "dark",
+"cat": "physical",
+"pp": "20",
+"power": "65",
+"acc": "100",
+"effect": "This move's power is boosted by 50% if the target is holding an item. Causes the target to lose its held item."
+},
+"869": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "101",
+"effect": "This move never misses."
+},
+"808": {
+"type": "dark",
+"cat": "physical",
+"pp": "8",
+"power": "75",
+"acc": "100",
+"effect": "This move's power is doubled if the user's stats were lowered during the turn this move is used."
+},
+"387": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "140",
+"acc": "100",
+"effect": "This move fails unless the user has already used all the other moves it knows."
+},
+"854": {
+"type": "ghost",
+"cat": "physical",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "This move's power is increased by 50 for each time that a Pokémon in the user's party has fainted."
+},
+"436": {
+"type": "fire",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of burning targets."
+},
+"348": {
+"type": "grass",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"437": {
+"type": "grass",
+"cat": "special",
+"pp": "8",
+"power": "130",
+"acc": "90",
+"effect": "Lowers the user's Sp. Atk stat by 2 stages."
+},
+"141": {
+"type": "bug",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"73": {
+"type": "grass",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "90",
+"effect": "Gives the target the Leech Seeded status."
+},
+"791": {
+"type": "water",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/4 of the max HP of the user and its allies."
+},
+"113": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's side the Light Screen status for 5 turns."
+},
+"617": {
+"type": "fairy",
+"cat": "special",
+"pp": "8",
+"power": "140",
+"acc": "90",
+"effect": "The user takes 1/2 of the damage dealt by this move."
+},
+"710": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "100",
+"effect": "Has a 20% chance of lowering the target's Defense stat by 1 stage."
+},
+"199": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Locked On status."
+},
+"67": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "The heavier the target the greater this move's power (ranging between 20 and 120)."
+},
+"490": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "65",
+"acc": "100",
+"effect": "Lowers the target's Speed stat by 1 stage."
+},
+"855": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Lowers the target's Sp. Def stat by 2 stages."
+},
+"679": {
+"type": "bug",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 1 stage."
+},
+"295": {
+"type": "psychic",
+"cat": "special",
+"pp": "8",
+"power": "95",
+"acc": "100",
+"effect": "Has a 50% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"183": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Magic Powder"
+},
+"750": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Changes the target's type to Psychic."
+},
+"478": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Gives the entire field the Magic Room status for 5 turns."
+},
+"463": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "100",
+"acc": "75",
+"effect": "Gives the target the Bound status."
+},
+"393": {
+"type": "electric",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Magnet Rise status."
+},
+"602": {
+"type": "electric",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "If the user or its allies have the Plus Ability or the Minus Ability their Defense and Sp. Def stats are boosted by 1 stage."
+},
+"874": {
+"type": "steel",
+"cat": "special",
+"pp": "8",
+"power": "120",
+"acc": "95",
+"effect": "Lowers the user's Sp. Atk stat by 2 stages."
+},
+"902": {
+"type": "grass",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "90",
+"effect": "Has a 20% chance of burning targets. The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"212": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives the target the Can't Escape status."
+},
+"25": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "75",
+"effect": "| Megahorn"
+},
+"224": {
+"type": "bug",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "85",
+"effect": "| Memento"
+},
+"262": {
+"type": "dark",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack and Sp. Atk stats by 2 stages. The user faints upon using this move."
+},
+"368": {
+"type": "steel",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The user retaliates to deal 150% of the damage it took from an opponent's move during the turn this move is used."
+},
+"319": {
+"type": "steel",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Sp. Def stat by 2 stages."
+},
+"794": {
+"type": "fighting",
+"cat": "physical",
+"pp": "8",
+"power": "170",
+"acc": "100",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"800": {
+"type": "rock",
+"cat": "special",
+"pp": "12",
+"power": "120",
+"acc": "90",
+"effect": "The user gains the Charging status on the turn this move is used then attacks on the following turn. The user's Sp. Atk stat is boosted by 1 stage on the turn this move is used."
+},
+"309": {
+"type": "steel",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "90",
+"effect": "Has a 20% chance of boosting the user's Attack stat by 1 stage."
+},
+"208": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the max HP of the user or an ally."
+},
+"107": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's evasiveness by 2 stages. The user gains the Minimized status."
+},
+"243": {
+"type": "psychic",
+"cat": "special",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "The user retaliates to deal double the damage it took from an opponent's special move during the turn this move is used."
+},
+"296": {
+"type": "psychic",
+"cat": "special",
+"pp": "8",
+"power": "95",
+"acc": "100",
+"effect": "Has a 50% chance of lowering the target's Sp. Atk stat by 1 stage."
+},
+"802": {
+"type": "fairy",
+"cat": "special",
+"pp": "8",
+"power": "100",
+"acc": "100",
+"effect": "If the user is under the effect of Misty Terrain this move's power is boosted by 50%. The user faints upon using this move."
+},
+"581": {
+"type": "fairy",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Turns the entire field into Misty Terrain for 5 turns."
+},
+"585": {
+"type": "fairy",
+"cat": "special",
+"pp": "16",
+"power": "95",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Atk stat by 1 stage."
+},
+"236": {
+"type": "fairy",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP. In harsh sunlight 2/3 of its max HP will be restored instead. In all other weather conditions 1/4 of its max HP will be restored instead."
+},
+"234": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP. In harsh sunlight 2/3 of its max HP will be restored instead. In all other weather conditions 1/4 of its max HP will be restored instead."
+},
+"866": {
+"type": "poison",
+"cat": "physical",
+"pp": "16",
+"power": "30",
+"acc": "100",
+"effect": "Removes the Bound and Leech Seeded statuses from the user and removes the Sticky Web Stealth Rock Spikes and Toxic Spikes statuses from the user's side. Poisons targets."
+},
+"836": {
+"type": "ice",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "85",
+"effect": "Has a 30% chance of making the target flinch."
+},
+"341": {
+"type": "ground",
+"cat": "special",
+"pp": "16",
+"power": "55",
+"acc": "95",
+"effect": "Lowers the target's Speed stat by 1 stage."
+},
+"189": {
+"type": "ground",
+"cat": "special",
+"pp": "12",
+"power": "20",
+"acc": "100",
+"effect": "Lowers the target's accuracy by 1 stage."
+},
+"330": {
+"type": "water",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "85",
+"effect": "Has a 30% chance of lowering targets' accuracy by 1 stage."
+},
+"595": {
+"type": "fire",
+"cat": "special",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "Lowers the target's Sp. Atk stat by 1 stage."
+},
+"417": {
+"type": "dark",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Sp. Atk stat by 2 stages."
+},
+"539": {
+"type": "dark",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "95",
+"effect": "Has a 40% chance of lowering the target's accuracy by 1 stage."
+},
+"101": {
+"type": "ghost",
+"cat": "special",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Deals 50 HP of damage."
+},
+"400": {
+"type": "dark",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"748": {
+"type": "fighting",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack, Defense, Sp. Atk, Sp. Def, and Speed stats by 1 stage. The user gains the Can't Escape status. This move can only be used once per time the user enters battle— otherwise it will fail."
+},
+"568": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack and Sp. Atk stats by 1 stage."
+},
+"609": {
+"type": "electric",
+"cat": "physical",
+"pp": "20",
+"power": "20",
+"acc": "100",
+"effect": "Paralyzes the target."
+},
+"753": {
+"type": "fighting",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Octolocked and Can't Escape statuses."
+},
+"856": {
+"type": "dragon",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Boosts the user's Attack, Defense, or Speed stat by 1 stage. Which stat is boosted depends on the form of the Tatsugiri in the user's mouth."
+},
+"200": {
+"type": "dragon",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Rampaging status."
+},
+"786": {
+"type": "electric",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "| Overheat"
+},
+"315": {
+"type": "fire",
+"cat": "special",
+"pp": "8",
+"power": "130",
+"acc": "90",
+"effect": "Lowers the user's Sp. Atk stat by 2 stages."
+},
+"220": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user adds its remaining HP to the target's remaining HP then splits the total in half for them to share."
+},
+"570": {
+"type": "electric",
+"cat": "special",
+"pp": "20",
+"power": "65",
+"acc": "100",
+"effect": "The user's HP is restored by 1/2 of the damage dealt by this move."
+},
+"575": {
+"type": "dark",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack and Sp. Atk stats by 1 stage. The user then switches out of battle to be replaced by another party Pokémon."
+},
+"371": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "This move's power is doubled if the user attacks after the target."
+},
+"195": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives all Pokémon on the field the Perishing status."
+},
+"572": {
+"type": "grass",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "| Petal Dance"
+},
+"80": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Rampaging status."
+},
+"566": {
+"type": "ghost",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "The user gains the Concealed status on the turn this move is used then attacks on the following turn. This move can hit a target using a move such as Protect or Detect and removes the effects of those moves."
+},
+"42": {
+"type": "bug",
+"cat": "physical",
+"pp": "20",
+"power": "25",
+"acc": "95",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"583": {
+"type": "fairy",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "90",
+"effect": "Has a 10% chance of lowering the target's Attack stat by 1 stage."
+},
+"365": {
+"type": "flying",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "If the target is holding a Berry the user eats that Berry and gains its effect."
+},
+"305": {
+"type": "poison",
+"cat": "physical",
+"pp": "16",
+"power": "50",
+"acc": "100",
+"effect": "Has a 50% chance of badly poisoning the target."
+},
+"398": {
+"type": "poison",
+"cat": "physical",
+"pp": "20",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of poisoning the target."
+},
+"77": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "75",
+"effect": "Poisons the target."
+},
+"676": {
+"type": "bug",
+"cat": "special",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "When used on an ally this move restores 1/2 of its max HP instead of dealing damage."
+},
+"809": {
+"type": "ghost",
+"cat": "physical",
+"pp": "8",
+"power": "110",
+"acc": "90",
+"effect": "This move fails if the target isn't holding an item."
+},
+"860": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "20",
+"acc": "90",
+"effect": "The user attacks 1 to 10 times in a row. The attack ends if the user misses."
+},
+"884": {
+"type": "bug",
+"cat": "physical",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Lowers the target's Speed stat by 1 stage."
+},
+"1": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Power Gem"
+},
+"408": {
+"type": "rock",
+"cat": "special",
+"pp": "20",
+"power": "80",
+"acc": "100",
+"effect": "| Power Split"
+},
+"471": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user adds its Attack stat to the target's Attack stat then splits the total in half for them to share. It does the same with each of their Sp. Atk stats."
+},
+"384": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user swaps the changes to its Attack and Sp. Atk stats with the changes to the target's Attack and Sp. Atk stats."
+},
+"379": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user gains the Atk/Def Swapped status."
+},
+"681": {
+"type": "dark",
+"cat": "physical",
+"pp": "12",
+"power": "20",
+"acc": "100",
+"effect": "This move's power is increased by 20 for each stage that the user's stats have been boosted."
+},
+"438": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "85",
+"effect": "| Protect"
+},
+"182": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself from incoming moves for the turn. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"244": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user copies the target's stat changes."
+},
+"94": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"706": {
+"type": "psychic",
+"cat": "physical",
+"pp": "12",
+"power": "85",
+"acc": "100",
+"effect": "Removes the Light Screen Reflect and Aurora Veil statuses on the target's side."
+},
+"917": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "Gives the target the Healing Prevented status for 2 turns."
+},
+"678": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Turns the entire field into Psychic Terrain for 5 turns."
+},
+"427": {
+"type": "psychic",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"828": {
+"type": "psychic",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "90",
+"effect": "Boosts the user's Defense stat by 1 stage."
+},
+"473": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "This is a special move but the damage it deals is calculated using the target's Defense stat."
+},
+"780": {
+"type": "fire",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "90",
+"effect": "Has a 10% chance of burning the target. Cures the user of being frozen."
+},
+"511": {
+"type": "dark",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Causes the target to move last in the turn."
+},
+"98": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Quick Guard"
+},
+"501": {
+"type": "fighting",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself and its allies from priority moves for the turn."
+},
+"483": {
+"type": "bug",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Sp. Atk Sp. Def and Speed stats by 1 stage."
+},
+"889": {
+"type": "ghost",
+"cat": "physical",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "This move's power is increased by 50 each time the user takes damage from a move, up to a maximum power of 350. If the user switches out of battle, the move's power returns to its usual value."
+},
+"476": {
+"type": "bug",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "The user redirects opponents' moves toward itself. This effect works only on single-target moves."
+},
+"873": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Removes the Light Screen Reflect and Aurora Veil statuses on the target's side. This move's type depends on the user's form."
+},
+"833": {
+"type": "fire",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Rampaging status."
+},
+"240": {
+"type": "water",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Summons rain for 5 turns."
+},
+"229": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Removes the Bound and Leech Seeded statuses from the user and removes the Sticky Web Stealth Rock Spikes and Toxic Spikes statuses from the user's side. Boosts the user's Speed stat by 1 stage."
+},
+"534": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "95",
+"effect": "Has a 50% chance of lowering the target's Defense stat by 1 stage."
+},
+"105": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP."
+},
+"278": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Regenerates the last held item that the user consumed. The user then holds this item once more."
+},
+"115": {
+"type": "psychic",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's side the Reflect status for 5 turns."
+},
+"513": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "The user becomes the same type or types as the target."
+},
+"156": {
+"type": "psychic",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Fully restores the user's HP and cures any status conditions. The user falls asleep for 2 turns. This move fails if the user's HP is full."
+},
+"179": {
+"type": "fighting",
+"cat": "physical",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "The less HP the user has left the greater this move's power (ranging between 20 and 200)."
+},
+"863": {
+"type": "normal",
+"cat": "other",
+"pp": "1",
+"power": "--",
+"acc": "101",
+"effect": "Revives a Pokémon in the user's party that has fainted and restores 1/2 of that Pokémon's max HP."
+},
+"804": {
+"type": "electric",
+"cat": "special",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "This move's power is doubled if the target is under the effect of Electric Terrain."
+},
+"46": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "If there are other Pokémon in the target's party that can switch into battle the target is forced to switch out of battle and is replaced by one of those Pokémon at random."
+},
+"350": {
+"type": "rock",
+"cat": "physical",
+"pp": "12",
+"power": "25",
+"acc": "90",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"397": {
+"type": "rock",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Speed stat by 2 stages."
+},
+"157": {
+"type": "rock",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "95",
+"effect": "Has a 20% chance of making targets flinch."
+},
+"317": {
+"type": "rock",
+"cat": "physical",
+"pp": "16",
+"power": "60",
+"acc": "95",
+"effect": "Lowers the target's Speed stat by 1 stage."
+},
+"439": {
+"type": "rock",
+"cat": "physical",
+"pp": "8",
+"power": "150",
+"acc": "90",
+"effect": "The user gains the Recharging status on the turn after this move is used."
+},
+"272": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Changes the user's Ability to be the same as the target's."
+},
+"355": {
+"type": "flying",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP. If the user is a Flying type it will lose the Flying type for the turn."
+},
+"496": {
+"type": "normal",
+"cat": "special",
+"pp": "16",
+"power": "60",
+"acc": "100",
+"effect": "If multiple Pokémon use this move in the same turn the second user onward will act immediately after the first and the power of the second Round onward will be doubled."
+},
+"533": {
+"type": "fighting",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "This move ignores the target's stat changes when dealing damage."
+},
+"219": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's side the Safeguard status for 5 turns."
+},
+"864": {
+"type": "rock",
+"cat": "physical",
+"pp": "16",
+"power": "40",
+"acc": "100",
+"effect": "Gives the target the Salt Cured status."
+},
+"328": {
+"type": "ground",
+"cat": "physical",
+"pp": "16",
+"power": "35",
+"acc": "85",
+"effect": "Gives the target the Bound status."
+},
+"201": {
+"type": "rock",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Summons a sandstorm for 5 turns."
+},
+"503": {
+"type": "water",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of burning the target. Cures the user and target of being frozen."
+},
+"799": {
+"type": "dragon",
+"cat": "physical",
+"pp": "20",
+"power": "25",
+"acc": "90",
+"effect": "The user attacks 2 to 5 times in a row. This move lowers the user's Defense stat by 1 stage and boosts its Speed stat by 1 stage."
+},
+"184": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Speed stat by 2 stages."
+},
+"815": {
+"type": "ground",
+"cat": "special",
+"pp": "12",
+"power": "70",
+"acc": "100",
+"effect": "Has a 30% chance of burning the target. Cures the user and target of being frozen."
+},
+"103": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Defense stat by 2 stages."
+},
+"402": {
+"type": "grass",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "| Seismic Toss"
+},
+"69": {
+"type": "fighting",
+"cat": "physical",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Deals 50 HP of damage."
+},
+"120": {
+"type": "normal",
+"cat": "physical",
+"pp": "8",
+"power": "200",
+"acc": "100",
+"effect": "The user faints upon using this move."
+},
+"247": {
+"type": "ghost",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of lowering the target's Sp. Def stat by 1 stage."
+},
+"421": {
+"type": "ghost",
+"cat": "physical",
+"pp": "16",
+"power": "70",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"325": {
+"type": "ghost",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "101",
+"effect": "This move never misses."
+},
+"425": {
+"type": "ghost",
+"cat": "physical",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Shed Tail"
+},
+"880": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user loses 1/2 of its max HP to create a substitute then switches out of battle to be replaced by another party Pokémon. The substitute will be hit by moves instead of that Pokémon and it will vanish when it takes damage equal to 1/4 of the user's max HP."
+},
+"329": {
+"type": "ice",
+"cat": "special",
+"pp": "8",
+"power": "--",
+"acc": "30",
+"effect": "Knocks out the target. This move does not affect Ice types. The accuracy of this move is fixed at 30%. If used by Pokémon other than Ice types the accuracy of this move is 20%."
+},
+"801": {
+"type": "poison",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 20% chance of poisoning the target. Becomes a physical move if that will deal more damage."
+},
+"504": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Lowers the user's Defense and Sp. Def stats by 1 stage and boosts its Attack Sp. Atk and Speed stats by 2 stages."
+},
+"842": {
+"type": "steel",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense stat by 2 stages."
+},
+"508": {
+"type": "steel",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack stat by 1 stage and Speed stat by 2 stages."
+},
+"493": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Changes the target's Ability to Simple."
+},
+"47": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "55",
+"effect": "Puts the target to sleep."
+},
+"285": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user and the target swap their Abilities."
+},
+"806": {
+"type": "bug",
+"cat": "physical",
+"pp": "12",
+"power": "70",
+"acc": "90",
+"effect": "Lowers the target's Sp. Atk stat by 1 stage."
+},
+"143": {
+"type": "flying",
+"cat": "physical",
+"pp": "8",
+"power": "140",
+"acc": "90",
+"effect": "The user gains the Charging status on the turn this move is used then attacks on the following turn. This move has a 30% chance of making the target flinch and it has a 1-stage Critical-Hit Ratio Boost."
+},
+"303": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP."
+},
+"163": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "80",
+"acc": "100",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"79": {
+"type": "grass",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "75",
+"effect": "Puts the target to sleep."
+},
+"214": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Can be used only if the user is asleep. The user uses one of the other moves it knows at random."
+},
+"188": {
+"type": "poison",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 30% chance of poisoning the target."
+},
+"482": {
+"type": "poison",
+"cat": "special",
+"pp": "12",
+"power": "95",
+"acc": "100",
+"effect": "Has a 10% chance of poisoning targets."
+},
+"479": {
+"type": "rock",
+"cat": "physical",
+"pp": "16",
+"power": "50",
+"acc": "100",
+"effect": "If the target is off the ground it gains the Landed status. This move can hit a target that has the Sky-High status."
+},
+"684": {
+"type": "steel",
+"cat": "physical",
+"pp": "12",
+"power": "70",
+"acc": "101",
+"effect": "This move never misses."
+},
+"779": {
+"type": "steel",
+"cat": "physical",
+"pp": "16",
+"power": "35",
+"acc": "100",
+"effect": "Gives the target the Bound status."
+},
+"555": {
+"type": "dark",
+"cat": "special",
+"pp": "16",
+"power": "55",
+"acc": "95",
+"effect": "Lowers targets' Sp. Atk stats by 1 stage."
+},
+"745": {
+"type": "water",
+"cat": "special",
+"pp": "16",
+"power": "85",
+"acc": "100",
+"effect": "This move ignores the effects of Abilities and moves that draw in moves. It has a 1-stage Critical-Hit Ratio Boost."
+},
+"173": {
+"type": "normal",
+"cat": "special",
+"pp": "16",
+"power": "50",
+"acc": "100",
+"effect": "Can be used only if the user is asleep. Has a 30% chance of making the target flinch."
+},
+"883": {
+"type": "ice",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Summons snow for 5 turns."
+},
+"487": {
+"type": "water",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Changes the target's type to Water."
+},
+"76": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Charging status on the turn this move is used then attacks on the following turn. In harsh sunlight the user does not gain the Charging status and can attack immediately. This move's power is halved in any other weather condition."
+},
+"669": {
+"type": "grass",
+"cat": "physical",
+"pp": "12",
+"power": "125",
+"acc": "100",
+"effect": "The user gains the Charging status on the turn this move is used then attacks on the following turn. In harsh sunlight the user does not gain the Charging status and can attack immediately. This move's power is halved in any other weather condition."
+},
+"664": {
+"type": "water",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Cures targets of their burns."
+},
+"683": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user and the target swap their Speed stats."
+},
+"858": {
+"type": "grass",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Lowers the target's Defense stat by 2 stages and boosts its Attack stat by 2 stages."
+},
+"191": {
+"type": "ground",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the opponent's side the Spikes status."
+},
+"596": {
+"type": "grass",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "The user protects itself from incoming moves for the turn. Any attackers that use contact moves against the user during this turn take damage equal to 1/8 of their max HP. With each consecutive use this move's chance of success becomes 1/3 of what it was before."
+},
+"789": {
+"type": "fairy",
+"cat": "physical",
+"pp": "16",
+"power": "75",
+"acc": "100",
+"effect": "Lowers the target's Sp. Atk stat by 1 stage."
+},
+"662": {
+"type": "ghost",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Gives the target the Can't Escape status."
+},
+"255": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The higher the user's Stockpiling level the greater this move's power (ranging between 100 and 300). This move fails unless the user has the Stockpiling status."
+},
+"180": {
+"type": "ghost",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Removes 4 PP from the move last used by the target."
+},
+"446": {
+"type": "rock",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the opponent's side the Stealth Rock status."
+},
+"796": {
+"type": "steel",
+"cat": "special",
+"pp": "8",
+"power": "140",
+"acc": "95",
+"effect": "After attacking the user takes damage equal to 1/2 of its max HP."
+},
+"798": {
+"type": "steel",
+"cat": "physical",
+"pp": "8",
+"power": "130",
+"acc": "100",
+"effect": "Removes any terrain. This move fails if there is no terrain on the field."
+},
+"211": {
+"type": "steel",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "Has a 10% chance of boosting the user's Defense stat by 1 stage."
+},
+"564": {
+"type": "bug",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the opponent's side the Sticky Web status."
+},
+"254": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Defense and Sp. Def stats by 1 stage. Raises the user's Stockpiling level by 1. Can be used up to 3 times."
+},
+"707": {
+"type": "ground",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "This move's power is doubled if the user couldn't act or its move missed or failed on the previous turn."
+},
+"830": {
+"type": "rock",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "90",
+"effect": "Gives the opponent's side the Stealth Rock status."
+},
+"444": {
+"type": "rock",
+"cat": "physical",
+"pp": "8",
+"power": "100",
+"acc": "80",
+"effect": "This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"500": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "20",
+"acc": "100",
+"effect": "This move's power is increased by 20 for each stage that the user's stats have been boosted."
+},
+"480": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "60",
+"acc": "100",
+"effect": "Always a critical hit."
+},
+"668": {
+"type": "grass",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "100",
+"effect": "Restores the user's HP by an amount equal to the target's Attack stat. Lowers the target's Attack stat by 1 stage."
+},
+"81": {
+"type": "bug",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "95",
+"effect": "Lowers targets' Speed stats by 2 stages."
+},
+"165": {
+"type": "normal",
+"cat": "physical",
+"pp": "1",
+"power": "50",
+"acc": "101",
+"effect": "| Struggle Bug"
+},
+"522": {
+"type": "bug",
+"cat": "special",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Lowers targets' Sp. Atk stats by 1 stage."
+},
+"747": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user eats its held Berry and boosts its Defense stat by 2 stages. This move can't be used if the user is not holding a Berry."
+},
+"78": {
+"type": "grass",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "75",
+"effect": "Paralyzes the target."
+},
+"164": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user loses 1/4 of its max HP to create a substitute. The substitute will be hit by moves instead of the user and it will vanish when it takes damage equal to 1/4 of the user's max HP."
+},
+"389": {
+"type": "dark",
+"cat": "physical",
+"pp": "8",
+"power": "70",
+"acc": "100",
+"effect": "This move fails unless the target has chosen an attack and has not yet attacked during the turn this move is used."
+},
+"241": {
+"type": "fire",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Summons harsh sunlight for 5 turns."
+},
+"162": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "--",
+"acc": "90",
+"effect": "Deals damage to the target equal to 1/2 of its remaining HP. Deals 1 HP of damage to a target that has only 1 HP left."
+},
+"916": {
+"type": "electric",
+"cat": "physical",
+"pp": "16",
+"power": "100",
+"acc": "95",
+"effect": "If this move misses or fails the user takes damage equal to 1/2 of its max HP. If the target has the Minimized status this move's power is doubled and it will be sure to hit."
+},
+"276": {
+"type": "fighting",
+"cat": "physical",
+"pp": "8",
+"power": "120",
+"acc": "100",
+"effect": "Lowers the user's Attack and Defense stats by 1 stage."
+},
+"57": {
+"type": "water",
+"cat": "special",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "This move's power is doubled against targets that have the Submerged status."
+},
+"207": {
+"type": "normal",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "85",
+"effect": "Boosts the target's Attack stat by 2 stages and confuses it."
+},
+"256": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The higher the user's Stockpiling level the more HP the user restores. Level 1 1/4 of the user's max HP is restored. Level 2 1/2 of the user's max HP is restored. Level 3 The user's HP is fully restored. This move fails unless the user has the Stockpiling status."
+},
+"186": {
+"type": "fairy",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "75",
+"effect": "Confuses the target."
+},
+"230": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers targets' evasiveness by 2 stages."
+},
+"415": {
+"type": "dark",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The user and the target swap their held items."
+},
+"14": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Boosts the user's Attack stat by 2 stages."
+},
+"235": {
+"type": "grass",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Restores 1/2 of the user's max HP. In harsh sunlight 2/3 of its max HP will be restored instead. In all other weather conditions 1/4 of its max HP will be restored instead."
+},
+"903": {
+"type": "grass",
+"cat": "special",
+"pp": "12",
+"power": "60",
+"acc": "90",
+"effect": "Gives the target the Syrupy status for 3 turns."
+},
+"541": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "25",
+"acc": "85",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"366": {
+"type": "flying",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's side the Tailwind status for 4 turns."
+},
+"269": {
+"type": "dark",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Taunted status."
+},
+"715": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Lowers the target's Attack and Sp. Atk stats by 1 stage. This move ignores the target's evasiveness and can hit a target using a move such as Protect."
+},
+"752": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Causes all Pokémon on the field to eat their held Berries."
+},
+"298": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Confuses all other Pokémon on the field."
+},
+"915": {
+"type": "fire",
+"cat": "physical",
+"pp": "12",
+"power": "75",
+"acc": "100",
+"effect": "This move's power is doubled if the user couldn't act or its move missed or failed on the previous turn."
+},
+"805": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "This move's power is doubled if the user is under the effect of a terrain. This move's type depends on the terrain."
+},
+"168": {
+"type": "dark",
+"cat": "physical",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "If the user is not already holding an item it steals the target's held item."
+},
+"37": {
+"type": "normal",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user gains the Rampaging status."
+},
+"675": {
+"type": "dark",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Gives the target the Throat Chopped status."
+},
+"87": {
+"type": "electric",
+"cat": "special",
+"pp": "12",
+"power": "110",
+"acc": "70",
+"effect": "Has a 30% chance of paralyzing the target. This move never misses in rain and can hit a target that has the Sky-High status."
+},
+"819": {
+"type": "electric",
+"cat": "special",
+"pp": "16",
+"power": "80",
+"acc": "90",
+"effect": "Gives the target the Bound status."
+},
+"422": {
+"type": "electric",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "95",
+"effect": "Has a 10% chance of paralyzing the target and a 10% chance of making the target flinch."
+},
+"9": {
+"type": "electric",
+"cat": "physical",
+"pp": "16",
+"power": "75",
+"acc": "100",
+"effect": "Has a 10% chance of paralyzing the target."
+},
+"86": {
+"type": "electric",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "90",
+"effect": "Paralyzes the target."
+},
+"85": {
+"type": "electric",
+"cat": "special",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "Has a 10% chance of paralyzing the target."
+},
+"321": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Attack and Defense stats by 1 stage."
+},
+"882": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Removes the Sticky Web Stealth Rock Substitute Spikes and Toxic Spikes statuses from the entire field. Boosts the user's Attack and Speed stats by 1 stage."
+},
+"576": {
+"type": "dark",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Inverts all stat changes affecting the target."
+},
+"871": {
+"type": "fire",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Boosts the user's Sp. Atk stat by 1 stage."
+},
+"259": {
+"type": "dark",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Unable to Repeat status."
+},
+"92": {
+"type": "poison",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "90",
+"effect": "Badly poisons the target. If the user is a Poison type this move will never miss."
+},
+"390": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "Gives the opponent's side the Toxic Spikes status."
+},
+"672": {
+"type": "poison",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Lowers the target's Speed stat by 2 stages and poisons it."
+},
+"885": {
+"type": "grass",
+"cat": "physical",
+"pp": "20",
+"power": "50",
+"acc": "100",
+"effect": "Boosts the user's Speed stat by 1 stage."
+},
+"144": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "The user transforms into a copy of the target. It also copies all of the target's stats apart from its HP."
+},
+"161": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of leaving the target burned frozen or paralyzed."
+},
+"271": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "The user and the target swap their held items."
+},
+"433": {
+"type": "psychic",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives the entire field the Trick Room status for 5 turns."
+},
+"567": {
+"type": "ghost",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "100",
+"effect": "Gives the target the Trick-or-Treating status."
+},
+"843": {
+"type": "fighting",
+"cat": "physical",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "Has a 50% chance of lowering the target's Defense stat by 1 stage and has a 30% chance of making the target flinch. This move has a 1-stage Critical-Hit Ratio Boost."
+},
+"813": {
+"type": "ice",
+"cat": "physical",
+"pp": "12",
+"power": "20",
+"acc": "90",
+"effect": "The user attacks 3 times in a rowâ€”first with a power of 20 then with a power of 40 then with a power of 60. The attack ends if the user misses."
+},
+"688": {
+"type": "grass",
+"cat": "physical",
+"pp": "16",
+"power": "85",
+"acc": "100",
+"effect": "Lowers the target's Attack stat by 1 stage."
+},
+"888": {
+"type": "psychic",
+"cat": "special",
+"pp": "12",
+"power": "40",
+"acc": "100",
+"effect": "The user attacks twice in a row."
+},
+"369": {
+"type": "bug",
+"cat": "physical",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "After attacking the user switches out of battle to be replaced by another party Pokémon."
+},
+"918": {
+"type": "fighting",
+"cat": "physical",
+"pp": "16",
+"power": "65",
+"acc": "100",
+"effect": "Makes the target flinch. This move fails if the target isn't about to use a priority move."
+},
+"253": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "90",
+"acc": "100",
+"effect": "The user gains the Uproar status."
+},
+"410": {
+"type": "fighting",
+"cat": "special",
+"pp": "20",
+"power": "40",
+"acc": "100",
+"effect": "| Venoshock"
+},
+"474": {
+"type": "poison",
+"cat": "special",
+"pp": "12",
+"power": "65",
+"acc": "100",
+"effect": "This move's power is doubled if the target is poisoned or badly poisoned."
+},
+"521": {
+"type": "electric",
+"cat": "special",
+"pp": "20",
+"power": "70",
+"acc": "100",
+"effect": "After attacking the user switches out of battle to be replaced by another party Pokémon."
+},
+"344": {
+"type": "electric",
+"cat": "physical",
+"pp": "16",
+"power": "120",
+"acc": "100",
+"effect": "Has a 10% chance of paralyzing the target. The user also takes 1/3 of the damage dealt by this move."
+},
+"352": {
+"type": "water",
+"cat": "special",
+"pp": "20",
+"power": "60",
+"acc": "100",
+"effect": "Has a 20% chance of confusing the target."
+},
+"594": {
+"type": "water",
+"cat": "special",
+"pp": "20",
+"power": "15",
+"acc": "100",
+"effect": "The user attacks 2 to 5 times in a row."
+},
+"323": {
+"type": "water",
+"cat": "special",
+"pp": "8",
+"power": "150",
+"acc": "100",
+"effect": "The less HP the user has left the lower this move's power (ranging between 1 and 150)."
+},
+"127": {
+"type": "water",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "Has a 20% chance of making the target flinch."
+},
+"834": {
+"type": "water",
+"cat": "physical",
+"pp": "12",
+"power": "120",
+"acc": "100",
+"effect": "The user takes 1/3 of the damage dealt by this move."
+},
+"311": {
+"type": "normal",
+"cat": "special",
+"pp": "12",
+"power": "50",
+"acc": "100",
+"effect": "When a weather condition is present this move's power is doubled and its type changes. Harsh sunlight Fire type. Rain Water type. Snow Ice type. Sandstorm Rock type."
+},
+"250": {
+"type": "water",
+"cat": "special",
+"pp": "16",
+"power": "35",
+"acc": "85",
+"effect": "Gives the target the Bound status. This move's power is doubled if the target has the Submerged status."
+},
+"18": {
+"type": "normal",
+"cat": "other",
+"pp": "20",
+"power": "--",
+"acc": "101",
+"effect": "If there are other Pokémon in the target's party that can switch into battle the target is forced to switch out of battle and is replaced by one of those Pokémon at random."
+},
+"469": {
+"type": "rock",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "During the turn this move is used the user protects its side from moves that target all allies."
+},
+"528": {
+"type": "electric",
+"cat": "physical",
+"pp": "16",
+"power": "90",
+"acc": "100",
+"effect": "The user takes 1/4 of the damage dealt by this move."
+},
+"261": {
+"type": "fire",
+"cat": "other",
+"pp": "16",
+"power": "--",
+"acc": "85",
+"effect": "Burns the target."
+},
+"273": {
+"type": "normal",
+"cat": "other",
+"pp": "8",
+"power": "--",
+"acc": "101",
+"effect": "Gives the user's spot the Wish status."
+},
+"472": {
+"type": "psychic",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Gives the entire field the Wonder Room status for 5 turns."
+},
+"452": {
+"type": "grass",
+"cat": "physical",
+"pp": "16",
+"power": "120",
+"acc": "100",
+"effect": "The user takes 1/3 of the damage dealt by this move."
+},
+"388": {
+"type": "grass",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "100",
+"effect": "Changes the target's Ability to Insomnia."
+},
+"35": {
+"type": "normal",
+"cat": "physical",
+"pp": "20",
+"power": "15",
+"acc": "90",
+"effect": "Gives the target the Bound status."
+},
+"404": {
+"type": "bug",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "100",
+"effect": "| Yawn"
+},
+"281": {
+"type": "normal",
+"cat": "other",
+"pp": "12",
+"power": "--",
+"acc": "101",
+"effect": "Makes the target drowsy. This move never misses."
+},
+"192": {
+"type": "electric",
+"cat": "special",
+"pp": "8",
+"power": "120",
+"acc": "50",
+"effect": "Paralyzes the target."
+},
+"428": {
+"type": "psychic",
+"cat": "physical",
+"pp": "16",
+"power": "80",
+"acc": "90",
+"effect": "Has a 20% chance of making the target flinch."
+},
+"716": {
+"type": "electric",
+"cat": "physical",
+"pp": "12",
+"power": "80",
+"acc": "100",
+"effect": "Has a 30% chance of making the target flinch."
+}
+}
