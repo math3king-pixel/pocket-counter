@@ -199,7 +199,7 @@ h2{font-size:4.6rem}
 <nav aria-label="장면"><b>포켓카운터</b></nav>
 
 <main>
-<section class="sc night" id="home" data-n="HOME" data-k="처음" data-p="ember"><img id="kv" src="img/big/champions.webp" alt=""><canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div><div class="stage">
+<section class="sc night" id="home" data-n="HOME" data-k="처음" data-p="ember"><img id="kv" crossorigin="anonymous" src="img/big/champions.webp" alt=""><canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div><div class="stage">
   <h1 class="a" style="--i:5">포켓카운터</h1>
   <p class="sub a" style="--i:7">상대 포켓몬 이름 하나로 답을 찾는 사이트</p>
 </div></section>
@@ -526,7 +526,7 @@ const draw=ms=>{requestAnimationFrame(draw);const t=ms/1000,dt=Math.min(.1,t-las
   gl.viewport(0,0,c.width,c.height);$("#home").classList.toggle("up",!!SC[at>STAY?(cur+1)%SC.length:cur].up);one(SC[cur],t,1);if(at>STAY){const k=(at-STAY)/WIPE;one(SC[(cur+1)%SC.length],t,k*k*(3-2*k))}};
 if(gl&&!calm){c.addEventListener("webglcontextlost",()=>{ok=false;c.style.display="none"});
   im.decode().then(async()=>{SC.push(add(im,FS[0]));start();requestAnimationFrame(draw);
-    for(const i of [2,3])try{const g=new Image();g.src=`img/big/champions${i}.webp`;await g.decode();SC.push({...add(g,FS[i-1]),up:i===3})}catch(e){console.error("그림 "+i+"을 못 불러옴",e)}   // 못 불러온 그림은 건너뛴다
+    for(const i of [2,3])try{const g=new Image();g.crossOrigin="anonymous";g.src=`img/big/champions${i}.webp`;await g.decode();SC.push({...add(g,FS[i-1]),up:i===3})}catch(e){console.error("그림 "+i+"을 못 불러옴",e)}   // 못 불러온 그림은 건너뛴다
   }).catch(e=>{c.style.display="none";console.error("움직이는 그림을 못 만듦",e)})}else c.style.display="none"}
 
 /* 그림과 자료를 다 받은 뒤 시작 (자료를 못 받아도 발표는 넘어간다) */
