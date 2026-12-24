@@ -1,4 +1,4 @@
-// 로토무(AI 상담) 창 (index.html, party.html 공용). server.py로 열었을 때만 답할 수 있다.
+// 로토무(AI 상담) 창 (index.html, party.html 공용). server.py나 api/chat.py가 답한다. 방문자가 자기 제미나이 키를 넣으면 브라우저가 구글로 바로 묻는다.
 (()=>{
 // 로토무 케이스 그림: 화면(336×H)을 감싼다. 뒤(몸통·발)와 앞(얼굴)으로 나눈다
 const shell=H=>{const o='stroke="#2b1416" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"',
@@ -33,15 +33,38 @@ const css=`.ai-b{position:fixed;right:16px;bottom:14px;z-index:40;border:0;backg
 .ai form{flex:none;display:flex;align-items:center;gap:8px;margin:0;padding:7px 9px 4px;background:var(--p);border-top:1px solid var(--l)}.ai textarea{flex:1;min-width:0;resize:none;height:42px;border:1px solid var(--l);border-radius:21px;padding:8px 16px;font:inherit;font-size:16px;line-height:1.5;background:var(--w);color:inherit;scrollbar-width:none}.ai textarea:focus{outline:2px solid #dc3a40;outline-offset:0}
 .ai form button{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;color:#fff;background:#dc3a40;cursor:pointer}.ai form button svg{width:23px}.ai form button:disabled{opacity:.45}
 .ai-n{flex:none;margin:0;padding:2px 12px 16px;background:var(--p);color:var(--g);font-size:10.5px;line-height:1.35;text-align:center;position:relative}.ai-n::after{content:"";position:absolute;left:50%;bottom:7px;width:104px;height:4px;margin-left:-52px;border-radius:3px;background:var(--i)}
+.ai-key{position:absolute;inset:0;display:flex;flex-direction:column;gap:11px;padding:48px 18px 18px;background:var(--p);overflow-y:auto}.ai-key[hidden]{display:none}.ai-key b{font-size:17px}.ai-key p{margin:0;font-size:13px;line-height:1.5}.ai-key a{color:#d9363c;font-weight:700}:root[data-theme="dark"] .ai-key a{color:#ff7a7e}
+.ai-key input{width:100%;box-sizing:border-box;height:44px;border:1px solid var(--l);border-radius:14px;padding:0 13px;font:inherit;font-size:16px;background:var(--w);color:inherit}.ai-key input:focus{outline:2px solid #dc3a40}
+.ai-key div{display:flex;gap:8px}.ai-key button,.ai-m button{min-height:42px;border:1.5px solid #dc3a40;border-radius:21px;padding:0 15px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ai-key button[data-x=save]{flex:1;background:#dc3a40;color:#fff}.ai-key button[hidden]{display:none}
 @keyframes ro-b{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}@keyframes ro-l{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes ro-f{50%{transform:translateY(-6px)}}@keyframes ai-up{from{transform:translateY(60px);opacity:0}}@keyframes ai-pop{from{transform:scale(.85);opacity:0}}@keyframes ai-dot{30%{transform:translateY(-5px)}60%{transform:none}}
 @media (max-width:700px){.ai{inset:0;width:auto;height:100dvh}.ai-c{border:0;border-radius:0}.rc,.rf,.ai-s,.ai-n::after{display:none}.ai header{padding-top:10px}.ai-n{padding-bottom:8px}.ai-b,.ai-b img{width:92px}}
 @media (prefers-reduced-motion:reduce){.ai-b,.ai,.ai-m,.ai-d i,.ey,.think .rf{animation:none}}`;
 document.head.append(Object.assign(document.createElement("style"),{textContent:css}));
 const wrap=document.createElement("div"),pic='src="img/rotom.webp" width="480" height="380" alt=""'; // 사용자가 준 로토무 도감 그림
-wrap.innerHTML=`<button class="ai-b" type="button" aria-label="로토무에게 물어보기"><img ${pic}><span>로토무</span></button><section class="ai" role="dialog" aria-label="로토무" hidden><div class="ai-k"></div><div class="ai-c"><div class="ai-s" aria-hidden="true"><span></span><svg viewBox="0 0 66 14" fill="currentColor" aria-hidden="true"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3z"/><path d="M31 13.5l2.6-3.1a4 4 0 0 0-5.2 0zM25.9 7.4a8 8 0 0 1 10.2 0l1.7-2a10.6 10.6 0 0 0-13.6 0zM22.6 3.5a13 13 0 0 1 16.8 0L41 1.6a15.6 15.6 0 0 0-20 0z"/><rect x="44.6" y=".6" width="18" height="12.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="46.6" y="2.6" width="12" height="8.8" rx="2"/><path d="M64 4.6c1.6.6 1.6 4.2 0 4.8z" opacity=".5"/></svg></div><header><button type="button" data-x="close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="ai-f" src="img/rotom-face.webp" alt=""><div><b>로토무</b><small>AI 배틀 도우미</small></div><button type="button" data-x="new">새 대화</button></header><div class="ai-l" aria-live="polite"></div><form><textarea maxlength="600" aria-label="질문" placeholder="메시지 보내기"></textarea><button aria-label="보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form><p class="ai-n">로토무는 AI라서 틀릴 수 있어요. 질문은 외부 AI로 전송되고 서비스 개선에 쓰일 수 있으니 개인정보는 쓰지 마세요.</p></div>${face}</section>`;
+wrap.innerHTML=`<button class="ai-b" type="button" aria-label="로토무에게 물어보기"><img ${pic}><span>로토무</span></button><section class="ai" role="dialog" aria-label="로토무" hidden><div class="ai-k"></div><div class="ai-c"><div class="ai-s" aria-hidden="true"><span></span><svg viewBox="0 0 66 14" fill="currentColor" aria-hidden="true"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 0h3v14h-3z"/><path d="M31 13.5l2.6-3.1a4 4 0 0 0-5.2 0zM25.9 7.4a8 8 0 0 1 10.2 0l1.7-2a10.6 10.6 0 0 0-13.6 0zM22.6 3.5a13 13 0 0 1 16.8 0L41 1.6a15.6 15.6 0 0 0-20 0z"/><rect x="44.6" y=".6" width="18" height="12.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="46.6" y="2.6" width="12" height="8.8" rx="2"/><path d="M64 4.6c1.6.6 1.6 4.2 0 4.8z" opacity=".5"/></svg></div><header><button type="button" data-x="close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="ai-f" src="img/rotom-face.webp" alt=""><div><b>로토무</b><small>AI 배틀 도우미</small></div><button type="button" data-x="key">내 키</button><button type="button" data-x="new">새 대화</button></header><div class="ai-l" aria-live="polite"></div><form><textarea maxlength="600" aria-label="질문" placeholder="메시지 보내기"></textarea><button aria-label="보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form><p class="ai-n">로토무는 AI라서 틀릴 수 있어요. 질문은 외부 AI로 전송되고 서비스 개선에 쓰일 수 있으니 개인정보는 쓰지 마세요.</p><div class="ai-key" role="group" aria-label="내 API 키" hidden><b>내 제미나이 키로 쓰기</b><p>안 넣어도 로토무를 쓸 수 있어요. 사이트의 무료 한도가 다 찼을 때 내 키를 넣으면 내 한도로 이어서 쓸 수 있어요.</p><input type="password" autocomplete="off" spellcheck="false" aria-label="제미나이 API 키" placeholder="API 키 붙여넣기"><p class="ai-ks" role="status"></p><div><button type="button" data-x="save">저장</button><button type="button" data-x="del">지우기</button><button type="button" data-x="back">닫기</button></div><p>키는 이 탭에만 두고 구글로만 보내요. 우리 서버로는 보내지 않고, 탭을 닫으면 지워져요. 결제가 연결된 키는 요금이 나올 수 있어요.</p><p><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">구글에서 키 만들기</a></p></div></div>${face}</section>`;
 document.body.append(wrap);
 const q=s=>wrap.querySelector(s),btn=q(".ai-b"),box=q(".ai"),list=q(".ai-l"),ta=q("textarea"),send=q("form button"),party=/party\.html$/.test(location.pathname);
-let hist=[],ctl=null;
+let hist=[],ctl=null,key="";try{key=sessionStorage.getItem("gemini-key")||""}catch{}
+const kp=q(".ai-key"),ki=kp.querySelector("input"),ks=q(".ai-ks"),small=q("header small");
+const mark=()=>{small.textContent=key?"내 키 사용 중":"AI 배틀 도우미";q('[data-x="del"]').hidden=!key};mark();
+const setKey=v=>{key=v;try{v?sessionStorage.setItem("gemini-key",v):sessionStorage.removeItem("gemini-key")}catch{}mark()};
+const openKey=()=>{ki.value="";ks.textContent=key?"지금 내 키를 쓰고 있어요.":"";kp.hidden=false;ki.focus()};
+// 자기 키로 묻기: 우리 서버에서는 질문에 맞는 자료만 받고, 키는 구글에만 보낸다
+async function* mine(sig){
+  const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({own:true,history:hist.slice(-9),...ctx()}),signal:sig});
+  if(!r.ok){yield {err:"지금은 답할 수 없어. 조금 뒤에 다시 물어봐 로토!"};return}
+  let full=false,wait=8e3;
+  for(const {model,body} of await r.json()){
+    const tm=new AbortController(),off=()=>tm.abort(),T=setTimeout(off,wait);wait=2e4;sig.addEventListener("abort",off);let g;
+    try{g=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body),signal:tm.signal,referrerPolicy:"no-referrer"})}catch(e){if(sig.aborted)throw e;continue}finally{clearTimeout(T)}
+    if(!g.ok){const t=await g.text();if(g.status===401||g.status===403||/API_KEY_INVALID|API key/i.test(t)){yield {err:"그 키로는 답을 받을 수 없어. 키를 다시 확인해 줘 로토!",key:1};return}full=full||g.status===429;continue}
+    const rd=g.body.pipeThrough(new TextDecoderStream()).getReader();let buf="",got=false,fin="";
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=value;const L=buf.split("\n");buf=L.pop();
+      for(const l of L){if(!l.startsWith("data:"))continue;const c=JSON.parse(l.slice(5)).candidates?.[0];fin=c?.finishReason||fin;for(const p of c?.content?.parts||[])if(p.text&&!p.thought){got=true;yield {t:p.text}}}}
+    if(got&&(fin==="STOP"||fin==="MAX_TOKENS"))return;yield {reset:1};
+  }
+  yield {err:full?"내 키의 한도도 다 찼어. 조금 뒤에 다시 물어봐 로토!":"지금은 답할 수 없어. 조금 뒤에 다시 물어봐 로토!"};
+}
 const dots='<div class="ai-d" role="img" aria-label="찾아보는 중"><i></i><i></i><i></i></div>',tick=()=>{q(".ai-s span").textContent=new Date().toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit",hour12:false})};tick();setInterval(tick,1e4);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // 말투: AI는 반말로 답하고, 문단 끝의 "로토!"는 여기서 붙인다(그래야 어떤 모델이 답해도 빠지지 않는다). 목록 줄에는 붙이지 않는다
@@ -63,23 +86,27 @@ function stop(){const c=ctl;ctl=null;c?.abort();ctl=null;send.disabled=false;box
 async function ask(t){
   t=t.trim();if(!t||ctl)return;
   q(".ai-q")?.remove();bubble("u",esc(t));hist.push({role:"user",text:t});ta.value="";send.disabled=true;box.classList.add("think");
-  const b=bubble("a",dots),me=ctl=new AbortController();let txt="",err="";
+  const b=bubble("a",dots),me=ctl=new AbortController();let txt="",err="",ask4=false;
   const show=end=>{const low=list.scrollHeight-list.scrollTop-list.clientHeight<60;b.innerHTML=(txt?md(roto(txt,end)):dots);if(low)list.scrollTop=1e9};
+  const take=m=>{if(m.t)txt+=m.t;if(m.reset)txt="";if(m.err){err=m.err;ask4=!key||!!m.key}};
   try{
+    if(key){for await(const m of mine(me.signal)){take(m);show()}}else{
     const r=await fetch("api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:hist.slice(-9),...ctx()}),signal:me.signal});
-    if(r.status===429)err="질문이 많이 몰렸어. 조금 뒤에 다시 물어봐 로토!";
+    if(r.status===429){err="질문이 많이 몰렸어. 조금 뒤에 다시 물어보거나, 네 키를 넣으면 바로 이어서 쓸 수 있어 로토!";ask4=true}
     else if(!r.ok)err="지금은 답할 수 없어. 조금 뒤에 다시 물어봐 로토!";
     else{const rd=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf="";
       for(;;){const {value,done}=await rd.read();if(done)break;buf+=value;const L=buf.split("\n");buf=L.pop();
-        for(const l of L){if(!l)continue;const m=JSON.parse(l);if(m.t)txt+=m.t;if(m.reset)txt="";if(m.err)err=m.err}show()}}
+        for(const l of L){if(!l)continue;take(JSON.parse(l))}show()}}}
   }catch(e){if(me.signal.aborted)return;err="연결이 끊겼어. 인터넷을 확인하고 다시 물어봐 로토!";txt=""}
-  if(err||!txt){hist.pop();b.innerHTML=`<p>${esc(err||"답을 못 받았어. 다시 물어봐 줘 로토!")}</p>`;if(!ta.value)ta.value=t}else{show(true);hist.push({role:"ai",text:txt})}
+  if(err||!txt){hist.pop();b.innerHTML=`<p>${esc(err||"답을 못 받았어. 다시 물어봐 줘 로토!")}</p>${ask4?'<button type="button" data-x="key">내 키 넣기</button>':""}`;list.scrollTop=1e9;if(!ta.value)ta.value=t}else{show(true);hist.push({role:"ai",text:txt})}
   if(ctl===me)stop()
 }
 const fit=()=>{if(!box.hidden)q(".ai-k").innerHTML=shell(Math.round(box.clientHeight*336/box.clientWidth))};addEventListener("resize",fit);
 btn.onclick=()=>{box.hidden=false;btn.hidden=true;fit();if(!hist.length)intro();ta.focus()};
 box.addEventListener("click",e=>{const x=e.target.closest("[data-x]")?.dataset.x,c=e.target.closest(".ai-q button");
-  if(x==="close"){box.hidden=true;btn.hidden=false;btn.focus()}else if(x==="new"){stop();hist=[];intro();ta.focus()}else if(c)ask(c.textContent)});
+  if(x==="close"){box.hidden=true;btn.hidden=false;btn.focus()}else if(x==="new"){stop();hist=[];intro();ta.focus()}else if(x==="key")openKey();else if(x==="back"){kp.hidden=true;ta.focus()}else if(x==="del"){setKey("");openKey()}else if(x==="save")save();else if(c)ask(c.textContent)});
+function save(){const v=ki.value.trim();if(!/^[\w.-]{20,200}$/.test(v)){ks.textContent="키 모양이 아니에요. 다시 복사해서 붙여넣어 주세요.";ki.focus();return}stop();setKey(v);ki.value="";kp.hidden=true;bubble("a","<p>네 키를 쓸게. 이제 물어봐 로토!</p>");ta.focus()}
+ki.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();save()}});
 box.addEventListener("keydown",e=>{if(e.key==="Escape"){box.hidden=true;btn.hidden=false;btn.focus()}});
 ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(ta.value)}});
 q("form").addEventListener("submit",e=>{e.preventDefault();ask(ta.value)});

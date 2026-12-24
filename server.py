@@ -87,9 +87,15 @@ def grounding(q):
 # ---------- 모델 호출 ----------
 class Fail(Exception): pass
 wait={}; lock=threading.Lock(); used=[time.strftime('%F'),0]; slots=threading.Semaphore(2)
-def gemini(model,system,hist):
-    body=dict(systemInstruction=dict(parts=[dict(text=system)]),contents=[dict(role='model' if m['role']=='ai' else 'user',parts=[dict(text=m['text'])]) for m in hist],
+def gbody(model,system,hist):
+    return dict(systemInstruction=dict(parts=[dict(text=system)]),contents=[dict(role='model' if m['role']=='ai' else 'user',parts=[dict(text=m['text'])]) for m in hist],
               generationConfig=dict(maxOutputTokens=4096,thinkingConfig=dict(thinkingLevel='MEDIUM' if 'lite' in model else 'LOW')))
+def prompt(q): return RULE+'\n\n[자료] (배틀 데이터베이스 챔피언스 2026-12-23 갱신, 사이트 계산)\n'+grounding(q)+TAIL
+def own(q):
+    """방문자가 자기 키로 물을 때: 보낼 내용만 만들어 준다. 키는 이 서버로 오지 않고, 브라우저가 구글로 바로 보낸다"""
+    s=prompt(q); return json.dumps([dict(model=m,body=gbody(m,s,q['history'])) for m in MODELS],ensure_ascii=False).encode()
+def gemini(model,system,hist):
+    body=gbody(model,system,hist)
     rq=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse',json.dumps(body).encode(),{'Content-Type':'application/json','x-goog-api-key':KEY})
     try:
         with urllib.request.urlopen(rq,timeout=8 if model==MODELS[0] else 20) as r:
@@ -140,7 +146,7 @@ def claude(system,hist):
             p.wait(); p.stdout.close()
 def answer(q):
     """화면에 보낼 조각들: {src}, {t}, {reset}, {err}"""
-    system=RULE+'\n\n[자료] (배틀 데이터베이스 챔피언스 2026-12-23 갱신, 사이트 계산)\n'+grounding(q)+TAIL; why=[]
+    system=prompt(q); why=[]
     ways=[]
     if BACKEND!='claude' and KEY: ways+=[('제미나이',m,lambda m=m:gemini(m,system,q['history'])) for m in MODELS if wait.get(m,0)<time.time()]
     if BACKEND!='gemini': ways.append(('클로드',CLAUDE,lambda:claude(system,q['history'])))
@@ -180,6 +186,7 @@ class H(BaseHTTPRequestHandler):
             if not 0<n<=60000: raise ValueError
             q=clean(json.loads(self.rfile.read(n)))
         except (ValueError,KeyError,TypeError,AttributeError): return self.out(400)
+        if q.get('own') is True: return self.out(200,own(q),MIME['.json'])
         if not slots.acquire(timeout=1): return self.out(429)
         g=answer(q)
         try:

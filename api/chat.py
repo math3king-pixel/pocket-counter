@@ -43,6 +43,15 @@ class handler(BaseHTTPRequestHandler):
             q = server.clean(json.loads(self.rfile.read(n)))
         except (ValueError, KeyError, TypeError, AttributeError):
             return self.fail(400)
+        if q.get('own') is True:               # 자기 키를 쓰는 방문자: 보낼 내용만 준다. 키는 받지 않는다
+            b = server.own(q)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(b)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(b)
+            return
         if not allowed((h.get('x-real-ip') or '?')):
             return self.fail(429)
         self.send_response(200)

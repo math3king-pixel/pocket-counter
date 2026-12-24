@@ -16,3 +16,6 @@ img/rotom-phone-face.webp
 img/big/381.webp
 img/big/384.webp
 img/big/249.webp
+
+.vercel
+.env*
